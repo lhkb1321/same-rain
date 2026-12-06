@@ -9,6 +9,8 @@
 
 import { FIGURES, loc, type Figure, type Kind, type Lang, type Tag } from "./figures";
 
+export type { Lang };
+
 export type Tone = "night" | "dusk" | "rain" | "grey";
 export type Drift = "rising" | "falling" | "flat";
 export type Density = "sparse" | "dense";

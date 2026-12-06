@@ -31,6 +31,28 @@ function saveToJournal(reading: Reading, note: string): boolean {
   }
 }
 
+const FEEL = /[我私俺僕ぼく나내저alone|lonely|tired|scared|afraid|empty|nobody|missing|sad|angry|hurt|寂つら辛悲怖疲誰ひとり외롭지치무섭슬프아무도혼자孤独累难害怕孤单没想委屈撑哭烦空崩]/u;
+
+/** A visitor who pastes a whole passage still gets a reading: read the sentence
+ *  in it that carries the most feeling, and say which one was read. */
+function pickSentence(raw: string): string {
+  const text = raw.trim();
+  if (text.length <= 600) return text;
+  const parts = text
+    .split(/(?<=[。！？!?…\.\n])/u)
+    .map((part) => part.trim())
+    .filter((part) => part.length >= 8 && part.length <= 300);
+  let best = "";
+  let score = -1;
+  for (const part of parts) {
+    const marks = part.match(FEEL);
+    let n = marks ? marks.length : 0;
+    if (/[。！？!?…]/u.test(part)) n += 1;
+    if (n > score) { best = part; score = n; }
+  }
+  return best || parts[0] || text.slice(0, 300);
+}
+
 export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
   const [value, setValue] = useState("");
   const [stage, setStage] = useState<Stage>("idle");
@@ -39,6 +61,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
   const [error, setError] = useState<string | null>(null);
   const [elapsed, setElapsed] = useState(0);
   const [saved, setSaved] = useState<"" | "ok" | "manual">("");
+  const [longNote, setLongNote] = useState<string | null>(null);
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -62,10 +85,8 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
       inputRef.current?.focus();
       return;
     }
-    if (text.length > 600) {
-      setError(ui.errLong);
-      return;
-    }
+    const heard = pickSentence(text);
+    setLongNote(heard === text ? null : heard);
     cancelled.current = false;
     setError(null);
     setSaved("");
@@ -79,7 +100,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
       for (let i = 0; i < 4; i += 1) {
         await wait(STAGE_MS[i]);
         if (cancelled.current) return;
-        if (i === 1) next = readNote(text);
+        if (i === 1) next = readNote(heard);
         setStep(i + 1);
       }
     } catch {
@@ -92,7 +113,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     const result = next;
     setReading(result);
     setStage("done");
-    setSaved(saveToJournal(result, text) ? "ok" : "manual");
+    setSaved(saveToJournal(result, heard) ? "ok" : "manual");
     window.requestAnimationFrame(() => {
       resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
@@ -190,7 +211,6 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
               value={value}
               placeholder={ui.notePlaceholder}
               rows={3}
-              maxLength={600}
               onKeyDown={onKeyDown}
               onChange={(e) => {
                 setValue(e.target.value);
@@ -339,6 +359,9 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
                   </li>
                 ))}
               </ul>
+              {longNote ? (
+                <p className="small-note long-note">{ui.longPick.replace("{s}", longNote)}</p>
+              ) : null}
               <p className="device-note">{ui.deviceNote}</p>
               <p className="crisis-line">{ui.crisisLine}</p>
               <div className="result-actions">
