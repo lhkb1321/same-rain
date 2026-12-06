@@ -1,0 +1,105 @@
+{
+  "title": "联系我们｜心事匹配结果有疑问时写给我们",
+  "description": "写一句心事之后，结果不对、想删记录、想问出处，用本页表单写清一件事和对应材料，就知道下一步怎么处理。",
+  "h1": "联系我们：心事匹配之后想说的话",
+  "heroText": "心事写完了，结果不合你的意，或者你还有别的想问，都可以从本页的表单写过来。",
+  "ctas": [
+    {
+      "label": "回首页写一句心事",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-in",
+      "title": "这次想解决哪一件事",
+      "body": "一封只挑一件最要紧的事说，结果、出处、隐私或建议都可以。用一句话把当时的心事交代清楚，比长段落更有用，也不必注册。",
+      "items": [
+        {
+          "title": "改写句说错了",
+          "body": "带上原句、它给你的改写句，并指出哪一处说错；再说一句你当时的心情。"
+        },
+        {
+          "title": "想知道某一段文字的来处",
+          "body": "写下人物名与它旁边的公开来源页，说明是篇名版本不对还是页面打不开。"
+        },
+        {
+          "title": "删掉写过的句子",
+          "body": "写清写下的日期，不要重抄内容；也可以在[心事档案](/journal/)页里自己删掉那条心事。"
+        },
+        {
+          "title": "想问站点怎么运作",
+          "body": "运算在哪发生、存了什么，先看[隐私政策](/privacy/)与服务条款，看完仍不清楚再写来。"
+        }
+      ]
+    },
+    {
+      "id": "expect",
+      "title": "回信会是什么样",
+      "body": "来过信的人先收到一句确认，之后每件事单独回复。",
+      "items": [
+        {
+          "title": "能改的直接改",
+          "body": "改写规则或出处条目能修正的，改好后告诉你改在哪一处。"
+        },
+        {
+          "title": "改不了也直说",
+          "body": "做不到的事会写明原因，不留含糊的说法。"
+        },
+        {
+          "title": "不回广告与转载请求",
+          "body": "与网站无关的推广、互推、软文一律不回复。"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "title": "先照顾当下的自己",
+      "body": "此刻若冒出伤害自己的念头，请先联系当地急救或信任的人，这里不是危机求助热线。",
+      "items": [
+        {
+          "title": "紧急情况",
+          "body": "拨打当地急救电话，或去最近的医院急诊。"
+        },
+        {
+          "title": "需要长期的支持",
+          "body": "这里只给一句话的回应和一张形象图。[简单心理](https://www.jiandanxinli.com/)这类平台有执业者做长期咨询，首页写明由持证咨询师提供服务，并有一条免费热线（2026-12-06 查看）。"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "联系我们：心事匹配之后想说的话",
+    "url": "https://site.example/contact/",
+    "inLanguage": "zh-CN",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Same Rain",
+      "url": "https://site.example/"
+    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/contact/#page",
+        "name": "联系我们：心事匹配之后想说的话",
+        "url": "https://site.example/contact/",
+        "inLanguage": "zh-CN",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://site.example/#website",
+          "name": "Same Rain",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Same Rain",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

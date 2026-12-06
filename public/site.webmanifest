@@ -1,0 +1,16 @@
+{
+  "name": "Same Rain",
+  "short_name": "Same Rain",
+  "description": "在浏览器里写一句此刻的心事，马上得到一句更说到点上的回应、一个情绪命名、一张意象卡，以及三位有相同处境的人物。不注册、不上传、不花钱。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c181b",
+  "theme_color": "#0c181b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

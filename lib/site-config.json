@@ -1,0 +1,1787 @@
+{
+  "title": "Same Rain｜写一句心事，遇见相似处境",
+  "description": "在浏览器里写一句此刻的心事，马上得到一句更说到点上的回应、一个情绪命名、一张意象卡，以及三位有相同处境的人物。不注册、不上传、不花钱。",
+  "brandName": "Same Rain",
+  "domain": "same-rain.shipsite-preview.dev",
+  "language": "zh",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Same Rain｜写一句心事，遇见相似处境 — 心事匹配",
+    "description": "写一句此刻的心事，得到一句更准的回应、一个情绪命名、一张情绪意象图，以及三位有相似处境的人物。不用注册，心事不上传，非医疗。",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "首页",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "bac485262c1e4fefecd97b53f7684c9dff72e8ba9327aec8639c24986e35191f",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:87c02d00f5e1095aa3bdb739978e70c3365e5dcf1ffebe8d4ee5cd9953fc581f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Same Rain 心事匹配 怎么收费｜免费现在可用，付费方案未开放",
+    "description": "Same Rain 心事匹配怎么收费：写心事、看改写与情绪意象图、导出带站点标记的卡片，今天在你的设备上免费完成，不用注册。付费方案仍在计划中，今天没有可付的价格。",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "价格",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "df903fb3f861ed14afe386aa4f08761d83d5031e7ebd82b64400460118d01d95",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:bea387c06b674dff07b198f95a4c39aa3df83253ba63bdd8b4500230c8c1a5e7",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/journal/",
+    "contentKey": "journal",
+    "title": "Same Rain 心事档案｜按日期回看自己写过的心事",
+    "description": "心事档案把你在 Same Rain 保存的心事改写、情绪命名与三人对照按日期排好，方便日后重读。档案只存在你这台设备上，可以随时逐条删除或全部清空。",
+    "index": false,
+    "canonical": "/journal/",
+    "navLabel": "心事档案",
+    "role": "feature",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/journal/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "ae5c616611a1c0f5f9519debbb9849ff54efb95c62cbfab59e60b994549d182b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:708042f4fb6fc282402b2350dcfd6cae81c8045f473d6af59e193bc32a198d30",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Same Rain 隐私政策｜心事不上传，运算在你的设备上，可随时删除",
+    "description": "Same Rain 隐私政策：免费的心事改写与情绪意象图都在你的浏览器里完成，心事原文不上传、不存档。只有你同意时才把那一句发去云端改写。删除档案或撤回同意的做法写在页面里。",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "隐私政策",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9daa7b31df6ed3893a4c62f58a5ad22a97e79642ee2aff383a7bc324de226d30",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1e6d4b06fb2da96e500aae13b1cd2fefa2188519a4cb67a249345d63a8eb65bc",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Same Rain 服务条款｜使用边界、来源许可与免责说明",
+    "description": "Same Rain 服务条款：心事匹配是自我回看的工具，不是心理咨询、诊断或治疗；三组对照引用的原话与篇名给出可核对的公开出处；遇到危机请立刻联系当地急救或心理援助热线。",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "服务条款",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "0f66207515ce715f9cfc9097381a48f5eb8eb94b94a19e0370473b35c86ddee8",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e34cf3f83f22b2639c3e9bab1a884a7eb9bd5f4758c88be066a6c6f0eef9a34f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/support/",
+    "contentKey": "support",
+    "title": "联系我们｜问题反馈、内容纠错与来源申诉",
+    "description": "改写句不对、意象图出错、想删除记录或追查出处的版本，这里写明该带什么材料、多久得到回复。",
+    "index": true,
+    "canonical": "/support/",
+    "navLabel": "联系我们",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/support/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "88ca5c8e0b22febfe99a90b1ce5e2eac341678f5993412c7b44e4806f6f91ab9",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:fb2a39d9a94ba14c0813cdef1c693254624bab7cb4ecf609675873ca4894ebb3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "联系我们｜心事匹配结果有疑问时写给我们",
+    "description": "写一句心事之后，结果不对、想删记录、想问出处，用本页表单写清一件事和对应材料，就知道下一步怎么处理。",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "联系我们｜心事匹配结果有疑问时写给我们",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "da7a72692bb63445b325785e36cb2768a7bf5ff6f658226245e4c1ff0adbbdef",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:86d692d613af2370e3c1a30901c6bded302e7c4a70643d686d57d77616022e79",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-06"
+  }
+],
+  "nav": [
+  {
+    "label": "首页",
+    "href": "/"
+  },
+  {
+    "label": "价格",
+    "href": "/pricing/"
+  },
+  {
+    "label": "心事档案",
+    "href": "/journal/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#0c181b",
+  "surface": "#142528",
+  "text": "#ede9e0",
+  "accent": "#e4b767",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "一屏工具台＋三条问答带：首屏是左输入、右取景框的两栏舞台（左栏自适应、右栏固定 480px 的竖幅窗），往下按『怎么做",
+  "navigationModel": "页眉只放三个入口（首页、价格、心事档案），成组靠左；手机（≤900px）收成标记＋名字＋右侧一枚『写一句心事』按钮，导航",
+  "heroComposition": "左栏：两行宋体大标题（52px）、一句导语（20px）、一张有底的输入卡（p 说明＋四行输入框＋字数＋暖金主按钮＋示例文",
+  "radiusFamily": "卡片 20px，输入框与按钮 12px，不做胶囊按钮，不用全圆角",
+  "buttonGeometry": "高 48px（手机 52px）、左右内边距 26px、至少 160px 宽、圆角 12px、实心暖金；次要动作是带下划线",
+  "surfaceTreatment": "面板比地面亮一级（#142528），输入与卡内层再亮一级（#1B3135）；不描边、不投影，深度只靠明度台阶；桌面上结果",
+  "backgroundTexture": "地面是纯色雨夜深青，没有任何纹理或网格；整页唯一的『天气』来自首屏右栏那张雨窗照片",
+  "dataDisplay": "对照与档案用行式排布：人物名与出处一行，理由两行；对比表只在价格页出现，行间用留白分隔而不是描边卡片",
+  "iconLanguage": "几乎没有图标：只有品牌标记里的一滴雨与结果卡右下角一枚 12px 雨点；不使用图标块、不使用描边符号集",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "limits",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "结果卡进入：opacity 0→1、translateY 12px→0，240ms ease-out，减少动效时立即到终",
+    "情绪命名从卡的上缘 12px 滑入落定",
+    "主按钮按下 scale(0.98) 并加深填充，120ms"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 48,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#0c181b",
+    "surface": "#142528",
+    "text": "#ede9e0",
+    "accent": "#e4b767",
+    "secondary": "#8fb3be",
+    "gradient": {
+      "angle": 165,
+      "from": "#262b24",
+      "to": "#4d4832"
+    },
+    "font": "\"Noto Sans SC\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+    "headingFont": "\"Noto Serif SC\", \"Songti SC\", \"Source Han Serif SC\", serif"
+  },
+  "variantDefaults": {
+    "hero": "左对齐，没有眉题、没有徽章行；标题最多两行，下面只有一句导语",
+    "tool": "一张有底的卡，所有控件在一处边界内；一个实心主按钮，其余是文字链接；输入的可见说明用 p＋aria-labelledby",
+    "media": "一律竖幅照片、圆角 20、压暗到只剩光，不描边；首屏那张是 480×600，段落里的是 4:5；图下说明 13.5px",
+    "faq": "问答行，问句宋体 30px，答句正文；一次展开一条，没有描边卡片",
+    "result": "卡内顺序：情绪命名（96px，唯一的 display 级）→ 改写句 → 平涂色带（不用渐变）→ 保存按钮（桌面吸底）→",
+    "type": "只有六级：96（仅情绪命名）/52/30/20/16/13.5；导航、标签、按钮只用 16 与 13.5，不新增尺寸"
+  },
+  "aestheticDirection": "雨夜窗光：整片深雨青的地面上只亮一扇窗，汉字宋体承重，暖金只用来点灯。",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1.6
+    },
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 0.8,
+      "ease": "cubic-bezier(0.22,0.61,0.36,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "写一句心事，遇见相似处境。",
+    "lede": "三十秒里，拿到一句更准的说法、一个情绪命名，和三位处境相近的人。"
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav",
+        "variant": "深雨青地面上的一条安静页眉：左边标记加文字名，三个导航项成组靠左，最右边一枚低调的描边按钮『写一句心事』指向本页工具",
+        "label": "页眉"
+      },
+      {
+        "type": "row",
+        "variant": "首屏工具台：左栏 1fr、右栏固定 480px，右栏是一块竖幅取景框；页眉以下 56px 起排",
+        "children": [
+          {
+            "type": "group",
+            "variant": "输入台",
+            "span": 7,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "左对齐的两行宋体大标题＋一句 30 字左右的导语；没有眉题、没有徽章行、没有统计条",
+                "source": "tool",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "一张有底的输入卡（圆角 20、内 padding 24）：标签、四行输入框、右下字数、主按钮在左、示例链接在右、卡底一行",
+                "source": "tool",
+                "capability": "heartnote-rewrite",
+                "motion": "按下时按钮 scale(0.98) 并加深 120ms；进度条与阶段词在输入框下方原位替换"
+              },
+              {
+                "type": "alert",
+                "variant": "error",
+                "source": "tool",
+                "label": "这一句没能读出来，再按一次写下去。",
+                "motion": "从下方 8px 淡入一次，180ms"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "variant": "窗与卡：同一块竖幅取景框，输入前是雨夜窗，出结果后原地换成访客自己的卡（卡内可滚动，不再新开区域）",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "右栏整块竖幅，圆角 20，压暗到只剩窗上的雨与远处灯光；与地面之间没有描边",
+                "source": "tool",
+                "emphasis": "normal"
+              },
+              {
+                "type": "tool",
+                "variant": "卡面的上半：情绪命名以近 100px 宋体压在卡片上缘，下面一行是那张意象图的色带与密度（画在 canvas 上）；右下",
+                "source": "tool",
+                "capability": "imagery-card",
+                "motion": "卡面 240ms 从窗的照片过渡到访客自己的色调；情绪命名从上方 12px 滑入落定"
+              },
+              {
+                "type": "tool",
+                "variant": "卡面的下半：三组人物各一段（人物、处境、原话、篇名与版本、可点开的出处、共同点与不适用），配不满时写『这一句目前配到 2",
+                "source": "tool",
+                "capability": "situation-match"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 6,
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works"
+              },
+              {
+                "type": "steps",
+                "variant": "五步，行首是真实的顺序数字（不是装饰编号），每步一句标题一句解释，行间 20px",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 3,
+            "children": [
+              {
+                "type": "media",
+                "variant": "4:5 竖幅照片，圆角 20，图下一行 13.5px 说明",
+                "source": "how-it-works"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits",
+                "emphasis": "lead"
+              },
+              {
+                "type": "cards",
+                "variant": "五条边界各占一行：标题在左（宋体 20px），解释在右（16px 正文），行间只用留白分隔，没有描边也没有卡片底",
+                "source": "limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "横构图照片，圆角 20，压暗，与左栏正文底部对齐",
+                "source": "limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "faq",
+        "variant": "四条问答，问句宋体 20px，答句正文；同一时刻只展开一条，其余是行；不是描边卡片",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "页面收尾的一行：一短句＋一个指向本页工具的链接（href 指到 #tool），不指向别的页、不是新报价",
+        "source": "faq",
+        "label": "再写一句心事"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "左对齐：h1 两行＋一句直话『今天能用的那份不收费，站上也没有可以付款的地方』；不做居中大标题",
+          "source": "plans",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "两张方案卡并排：左卡实心暖金主按钮回工具、价格位写『¥0』；右卡整卡降一级亮度、价格位写『未开放』、没有购买按钮，只写『",
+              "source": "plans",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "table",
+              "variant": "七行对比表，表头宋体，行间留白大，不描边；手机上一次一行、左边是项目名",
+              "source": "comparison",
+              "span": 12,
+              "mobilePresentation": "cards"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "free"
+                },
+                {
+                  "type": "steps",
+                  "source": "free"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "一张窄卡：一句提醒＋指回工具的文字链接",
+                  "source": "free",
+                  "label": "回首页写一句心事"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/journal/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "entries",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "cards",
+                  "variant": "按日期分组的记录卡：日期在左，情绪命名大字在中，改写句与三位人物的名字各一行；空档案时显示一句『这里还是空的』和一个回工",
+                  "source": "entries"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "4:5 竖幅照片，圆角 20，压暗，贴着右栏顶部",
+                  "source": "entries"
+                },
+                {
+                  "type": "steps",
+                  "variant": "三步删除，行首真实顺序数字",
+                  "source": "delete"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "source": "delete",
+          "label": "回首页写一句心事"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "what-stays",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cloud-consent"
+        },
+        {
+          "type": "prose",
+          "source": "journal-data"
+        },
+        {
+          "type": "prose",
+          "source": "no-sale"
+        },
+        {
+          "type": "prose",
+          "source": "rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "source": "scope",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "sources"
+        },
+        {
+          "type": "prose",
+          "source": "crisis"
+        },
+        {
+          "type": "prose",
+          "source": "disclaimer"
+        },
+        {
+          "type": "prose",
+          "source": "changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/support/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "what-to-write",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "variant": "三类消息各一段，标题在左解释在右",
+                  "source": "what-to-write"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "一张有底的表单卡：下拉选一类、四行说明、一个信箱字段、实心暖金提交按钮，卡下一行状态；这是站点自己的消息表单（data-",
+                  "source": "what-to-write",
+                  "capability": "contact-message"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-to-write"
+                },
+                {
+                  "type": "steps",
+                  "source": "how-to-write"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "table",
+                  "variant": "三列五行的小表，表头宋体，行间用留白分隔",
+                  "source": "how-to-write",
+                  "mobilePresentation": "cards"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "response-time"
+        },
+        {
+          "type": "prose",
+          "source": "cannot-help"
+        },
+        {
+          "type": "prose",
+          "source": "data-and-privacy"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "hero",
+                  "source": "write-in",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "prose",
+                  "variant": "四类话题各一小段，句内带隐私政策与服务条款的链接",
+                  "source": "write-in"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "与联系我们页同一套表单卡，字段与状态一致（data-shipsite-contact）",
+                  "source": "write-in",
+                  "capability": "contact-message"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "expect"
+        },
+        {
+          "type": "prose",
+          "source": "safety"
+        },
+        {
+          "type": "actions",
+          "source": "safety",
+          "label": "回首页写一句心事"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav",
+          "variant": "深雨青地面上的一条安静页眉：左边标记加文字名，三个导航项成组靠左，最右边一枚低调的描边按钮『写一句心事』指向本页工具",
+          "label": "页眉"
+        },
+        {
+          "type": "row",
+          "variant": "首屏工具台：左栏 1fr、右栏固定 480px，右栏是一块竖幅取景框；页眉以下 56px 起排",
+          "children": [
+            {
+              "type": "group",
+              "variant": "输入台",
+              "span": 7,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "左对齐的两行宋体大标题＋一句 30 字左右的导语；没有眉题、没有徽章行、没有统计条",
+                  "source": "tool",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "tool",
+                  "variant": "一张有底的输入卡（圆角 20、内 padding 24）：标签、四行输入框、右下字数、主按钮在左、示例链接在右、卡底一行",
+                  "source": "tool",
+                  "capability": "heartnote-rewrite",
+                  "motion": "按下时按钮 scale(0.98) 并加深 120ms；进度条与阶段词在输入框下方原位替换"
+                },
+                {
+                  "type": "alert",
+                  "variant": "error",
+                  "source": "tool",
+                  "label": "这一句没能读出来，再按一次写下去。",
+                  "motion": "从下方 8px 淡入一次，180ms"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "variant": "窗与卡：同一块竖幅取景框，输入前是雨夜窗，出结果后原地换成访客自己的卡（卡内可滚动，不再新开区域）",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "右栏整块竖幅，圆角 20，压暗到只剩窗上的雨与远处灯光；与地面之间没有描边",
+                  "source": "tool",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "tool",
+                  "variant": "卡面的上半：情绪命名以近 100px 宋体压在卡片上缘，下面一行是那张意象图的色带与密度（画在 canvas 上）；右下",
+                  "source": "tool",
+                  "capability": "imagery-card",
+                  "motion": "卡面 240ms 从窗的照片过渡到访客自己的色调；情绪命名从上方 12px 滑入落定"
+                },
+                {
+                  "type": "tool",
+                  "variant": "卡面的下半：三组人物各一段（人物、处境、原话、篇名与版本、可点开的出处、共同点与不适用），配不满时写『这一句目前配到 2",
+                  "source": "tool",
+                  "capability": "situation-match"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "steps",
+                  "variant": "五步，行首是真实的顺序数字（不是装饰编号），每步一句标题一句解释，行间 20px",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 3,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "4:5 竖幅照片，圆角 20，图下一行 13.5px 说明",
+                  "source": "how-it-works"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "limits",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "cards",
+                  "variant": "五条边界各占一行：标题在左（宋体 20px），解释在右（16px 正文），行间只用留白分隔，没有描边也没有卡片底",
+                  "source": "limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "横构图照片，圆角 20，压暗，与左栏正文底部对齐",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "faq",
+          "variant": "四条问答，问句宋体 20px，答句正文；同一时刻只展开一条，其余是行；不是描边卡片",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "页面收尾的一行：一短句＋一个指向本页工具的链接（href 指到 #tool），不指向别的页、不是新报价",
+          "source": "faq",
+          "label": "再写一句心事"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "heartnote-rewrite",
+    "title": "把一句心事说得更准",
+    "jtbd": "读入访客在输入框写下的一句简体中文心事，输出一句更准的说法：同一句里同时说清发生了什么和当事人的感受，不新增输入里没有的事实、不给建议，并给出一个 2 到 4 字的情绪命名供结果与卡片标题使用。",
+    "inputs": [
+      {
+        "id": "heartnote",
+        "kind": "text",
+        "label": "你的一句心事",
+        "placeholder": "比如：加班到深夜回家，屋里没人等我。",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "一句 10–80 字的简体中文心事，最多 200 字，未整理的口气"
+        }
+      }
+    ],
+    "output": {
+      "label": "一句更准的说法与一个情绪命名",
+      "description": "结果卡顶端的情绪命名（2–4 字）＋一句同时说清『发生了什么』与『当时的感受』的话；不出现建议式的句子，不增添输入里没有的人、地点或情节。"
+    },
+    "acceptance": [
+      {
+        "id": "overtime",
+        "given": {
+          "heartnote": "加班到深夜回家，屋里没人等我"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "情绪命名"
+          },
+          {
+            "kind": "contains",
+            "value": "没人等我"
+          },
+          {
+            "kind": "not-contains",
+            "value": "你可以试试"
+          }
+        ]
+      },
+      {
+        "id": "family-call",
+        "given": {
+          "heartnote": "给家里打电话，话到嘴边又改口说都好"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "情绪命名"
+          },
+          {
+            "kind": "contains",
+            "value": "话到嘴边"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "short-input-works",
+        "given": {
+          "heartnote": "今天"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "empty",
+        "given": {
+          "heartnote": ""
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "先写下一句心事"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "这一句只在这台设备的浏览器里处理：第一次使用时下载设备上的语言模型，屏幕上显示下载进度与体积；文字不上传、不存档，关掉页面即消失。"
+  },
+  {
+    "id": "situation-match",
+    "title": "找出三位处境相近的人",
+    "jtbd": "把上一步得到的处境特征与站内已校对的处境索引比对，按东方人物、西方人物、书中角色三组各返回一条对照，每条含人物、处境、原话、篇名与版本、可点开的公开出处链接，以及一段同时写明共同点与本条边界（哪里不适用）的匹配理由。",
+    "inputs": [
+      {
+        "id": "situation",
+        "kind": "text",
+        "label": "要对照的那一句（自动带入改写后的说法）",
+        "placeholder": "上一步得到的更准的那一句",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "一句 20–80 字的中文处境描述，来自上一步的改写结果"
+        }
+      }
+    ],
+    "output": {
+      "label": "三组人物对照",
+      "description": "东方人物、西方人物、书中角色各一条：人物、处境、原话、篇名与版本、可点开的公开出处链接，以及写明共同点与『这一条哪里不适用』的匹配理由；某一组配不满时如实少给一条并写出『这一句目前配到 N 位』。"
+    },
+    "acceptance": [
+      {
+        "id": "three-groups",
+        "given": {
+          "situation": "加班到深夜回家，屋里没人等我"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "东方人物"
+          },
+          {
+            "kind": "contains",
+            "value": "书中角色"
+          },
+          {
+            "kind": "contains",
+            "value": "不适用"
+          },
+          {
+            "kind": "contains",
+            "value": "出处"
+          }
+        ]
+      },
+      {
+        "id": "second-situation",
+        "given": {
+          "situation": "看到同龄人都有了去处，自己还在原地"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "西方人物"
+          },
+          {
+            "kind": "contains",
+            "value": "匹配理由"
+          }
+        ]
+      },
+      {
+        "id": "empty",
+        "given": {
+          "situation": ""
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "先写下一句心事"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "对照在设备上与站内自带的处境索引比对，索引随页面一起下载；那一句不上传。"
+  },
+  {
+    "id": "imagery-card",
+    "title": "情绪意象卡",
+    "jtbd": "用上一步的情绪命名与从输入里提取的三个画面参数（色调、构图走向、密度），在浏览器画布上程序化绘制一张意象图，并把命名、改写句与三条对照排进一张竖版卡片，导出为 720×1280 带站点标记或（付费档）1080×1920 无标记的图片文件。",
+    "inputs": [
+      {
+        "id": "emotion",
+        "kind": "text",
+        "label": "情绪命名（自动带入）",
+        "placeholder": "上一步得到的 2–4 字命名",
+        "required": true,
+        "typical": {
+          "kind": "text",
+          "profile": "2–4 字的中文情绪命名"
+        }
+      },
+      {
+        "id": "line",
+        "kind": "text",
+        "label": "改写后的那一句（自动带入）",
+        "placeholder": "上一步得到的更准的那一句",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "一句 20–60 字的中文改写句"
+        }
+      },
+      {
+        "id": "tone",
+        "kind": "select",
+        "label": "色调（从这一句自动带入）",
+        "required": true,
+        "options": [
+          {
+            "value": "night",
+            "label": "深夜"
+          },
+          {
+            "value": "dusk",
+            "label": "黄昏"
+          },
+          {
+            "value": "rain",
+            "label": "雨"
+          },
+          {
+            "value": "grey",
+            "label": "灰"
+          }
+        ]
+      },
+      {
+        "id": "drift",
+        "kind": "select",
+        "label": "构图走向",
+        "required": true,
+        "options": [
+          {
+            "value": "rising",
+            "label": "向上"
+          },
+          {
+            "value": "falling",
+            "label": "向下"
+          },
+          {
+            "value": "flat",
+            "label": "平"
+          }
+        ]
+      },
+      {
+        "id": "density",
+        "kind": "select",
+        "label": "密度",
+        "required": true,
+        "options": [
+          {
+            "value": "sparse",
+            "label": "疏"
+          },
+          {
+            "value": "dense",
+            "label": "密"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "一张竖版意象卡",
+      "description": "画布上现画的 720×1280 竖版卡：情绪命名在顶端、意象图在中间、改写句与三条对照在下、右下角一枚站点雨点标记；点『保存这张意象卡』导出 PNG。"
+    },
+    "acceptance": [
+      {
+        "id": "export-card",
+        "given": {
+          "emotion": "没着落",
+          "line": "加班到深夜回家，屋里没有人等你，那种空一下子把你按住。",
+          "tone": "night",
+          "drift": "falling",
+          "density": "sparse"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "720×1280"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "expect-canvas-change"
+          },
+          {
+            "do": "download",
+            "target": "保存这张意象卡",
+            "minBytes": 10000,
+            "type": "png"
+          }
+        ]
+      },
+      {
+        "id": "dense-dusk",
+        "given": {
+          "emotion": "悬着",
+          "line": "结果还没出来，心一直吊在那里。",
+          "tone": "dusk",
+          "drift": "rising",
+          "density": "dense"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "720×1280"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "expect-canvas-change"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "意象图由浏览器画布按命名与三个画面参数现画，不上传、不调用任何图像服务；导出的图片直接存到访客自己的设备。"
+  },
+  {
+    "id": "contact-message",
+    "title": "联系我们表单",
+    "jtbd": "把访客写下的一件事（这次要解决的是哪一类问题、那件事的说明、一个能收到回信的信箱）通过站点自己的消息表单提交给运营者，并在页面上显示已收到或未发出的状态。",
+    "inputs": [
+      {
+        "id": "topic",
+        "kind": "select",
+        "label": "这次要解决的是哪一类",
+        "required": true,
+        "options": [
+          {
+            "value": "rewrite",
+            "label": "改写句说错了"
+          },
+          {
+            "value": "source",
+            "label": "出处或原文有误"
+          },
+          {
+            "value": "delete",
+            "label": "删掉写过的句子"
+          },
+          {
+            "value": "how",
+            "label": "想问站点怎么运作"
+          }
+        ]
+      },
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "这件事的说明",
+        "placeholder": "写下日期、看到的结果，或那条对照的人物名；不必重抄整段心事。",
+        "required": true,
+        "multiline": true
+      },
+      {
+        "id": "reply",
+        "kind": "text",
+        "label": "能收到回信的信箱",
+        "placeholder": "you@example.com",
+        "required": true
+      }
+    ],
+    "output": {
+      "label": "提交状态",
+      "description": "表单下方一行状态：已收到／哪一项没通过；不跳页、不清空访客写下的内容。"
+    },
+    "acceptance": [
+      {
+        "id": "send-one",
+        "given": {
+          "topic": "rewrite",
+          "message": "改写句多了一个我没说过的人。原句是加班到深夜回家，屋里没人等我。",
+          "reply": "reader@example.com"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "已收到"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 400
+          }
+        ]
+      },
+      {
+        "id": "missing-message",
+        "given": {
+          "topic": "delete",
+          "message": "",
+          "reply": "reader@example.com"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "写一句说明"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "server",
+    "privacy": "upload-ephemeral",
+    "privacyNote": "表单内容只经站点自己的消息通道转交给运营者，不进任何分析与第三方服务；页面上写明请在信里少写隐私、不要交任何密码。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["读入访客在输入框写下的一句简体中文心事，输出一句更准的说法：同一句里同时说清发生了什么和当事人的感受，不新增输入里没有的事实、不给建议，并给出一个 2 到 4 字的情绪命名供结果与卡片标题使用。","把上一步得到的处境特征与站内已校对的处境索引比对，按东方人物、西方人物、书中角色三组各返回一条对照，每条含人物、处境、原话、篇名与版本、可点开的公开出处链接，以及一段同时写明共同点与本条边界（哪里不适用）的匹配理由。","用上一步的情绪命名与从输入里提取的三个画面参数（色调、构图走向、密度），在浏览器画布上程序化绘制一张意象图，并把命名、改写句与三条对照排进一张竖版卡片，导出为 720×1280 带站点标记或（付费档）1080×1920 无标记的图片文件。"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"plan_not_ready","deferred":[]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "35435e69778472cd54f44a7ad04fb451c26990a2889a0fe57216ff05626cc34e",
+  "assetPlan": [
+  {
+    "path": "/images/rain-night-window.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "hero subject",
+    "source": "https://images.pexels.com/photos/1257894/pexels-photo-1257894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/shallow-focus-photography-of-water-droplets-1257894/",
+    "license": "pexels-license",
+    "attribution": "lil artsy via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "裁成竖幅、圆角 20，整张压暗到只剩窗上的雨和远处灯光，与深雨青地面之间不描边；它不是插图，是这一屏唯一的光源。",
+    "shape": "竖幅（桌面 480×600），圆角 20"
+  },
+  {
+    "path": "/images/night-bus-window.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/15268069/pexels-photo-15268069.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-behind-bus-window-15268069/",
+    "license": "pexels-license",
+    "attribution": "Zeeshaan Shabbir via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "4:5 竖幅、圆角 20、压暗一级，与左侧另一张照片错开 64px 落下，图下一行 13.5px 说明。",
+    "shape": "4:5 竖幅，圆角 20"
+  },
+  {
+    "path": "/images/desk-lamp-notebook.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/33940741/pexels-photo-33940741.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/young-man-studying-at-night-with-lamp-light-33940741/",
+    "license": "pexels-license",
+    "attribution": "MT photography 😊📸📸 via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "4:5 竖幅、圆角 20、压暗到只有台灯那一圈亮，比左侧那张低一级亮度。",
+    "shape": "4:5 竖幅，圆角 20"
+  },
+  {
+    "path": "/images/rainy-city-street.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/16053735/pexels-photo-16053735.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/rain-on-street-at-night-16053735/",
+    "license": "pexels-license",
+    "attribution": "David Gari via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "limits",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "横构图、圆角 20、压暗，与左栏正文底部对齐；图说不压在图上，放在图下。",
+    "shape": "横构图，圆角 20"
+  },
+  {
+    "path": "/images/journal-notebook-open.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/4792344/pexels-photo-4792344.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/empty-agenda-with-pen-on-crumpled-bed-in-house-4792344/",
+    "license": "pexels-license",
+    "attribution": "Anete Lusina via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/journal/",
+    "sectionId": "entries",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "4:5 竖幅、圆角 20、压暗一级，贴右栏顶部；图下不放说明（说明写在正文里）。",
+    "shape": "4:5 竖幅，圆角 20"
+  },
+  {
+    "path": "/images/writing-letter-desk.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "section media",
+    "source": "https://images.pexels.com/photos/7333517/pexels-photo-7333517.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/",
+    "license": "pexels-license",
+    "attribution": "MART PRODUCTION via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/support/",
+    "sectionId": "what-to-write",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "横构图、圆角 20、压暗，放在说明文字之下、与表单卡底部对齐。",
+    "shape": "横构图，圆角 20"
+  },
+  {
+    "path": "/images/entities/pricing-availability.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-availability",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-signin.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-signin",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-where-runs.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-where-runs",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-upload.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-upload",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-export.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-quota.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-quota",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pricing-amount.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pricing-amount",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rewrite-wrong.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rewrite-wrong",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/image-wrong.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "image-wrong",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/source-fix.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "source-fix",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/delete-record.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "delete-record",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/bug.svg",
+    "subject": "",
+    "purpose": "",
+    "alt": "entity icon",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "bug",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#0C181B;--surface:#142528;--surface-2:#1B3135;--text:#EDE9E0;--muted:#A9BAB8;--accent:#E4B767;--accent-ink:#1A1206;--secondary:#8FB3BE;--line:#52797E;--line-soft:#264347;--radius-card:20px;--radius-control:12px;--s1:8px;--s2:12px;--s3:20px;--s4:32px;--s5:56px;--s6:88px;--font-heading:\"Noto Serif SC\",\"Songti SC\",\"Source Han Serif SC\",serif;--font-body:\"Noto Sans SC\",\"PingFang SC\",\"Hiragino Sans GB\",\"Microsoft YaHei\",sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nhtml{background:var(--background);color:var(--text);-webkit-text-size-adjust:100%}\nbody{margin:0;font-family:var(--font-body);font-size:16px;line-height:1.85;letter-spacing:0}\nh1,h2,h3{font-family:var(--font-heading);font-weight:600;letter-spacing:0;line-height:1.3;margin:0;text-wrap:balance}\nh1{font-size:clamp(30px,3.4vw,52px)}\nh2{font-size:clamp(24px,2.2vw,30px);margin-bottom:var(--s3)}\nh3{font-size:20px;line-height:1.55}\np,li{font-size:16px;line-height:1.85}\np{max-width:34em;margin:0 0 var(--s2);text-wrap:pretty}\n.meta,small,figcaption{font-size:13.5px;line-height:1.7;color:var(--muted)}\na{color:var(--secondary);text-underline-offset:3px}\na:hover{color:var(--accent)}\n:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}\n.container{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}\n.section{padding:var(--s6) 0}\n.card{background:var(--surface);border-radius:var(--radius-card);padding:clamp(20px,2.4vw,28px)}\n.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border:0;border-radius:var(--radius-control);font:600 16px/1 var(--font-body);cursor:pointer;transition:background .12s ease,transform .12s ease,color .12s ease}\n.btn-primary{background:var(--accent);color:var(--accent-ink)}\n.btn-primary:hover{background:#F0C87C}\n.btn-primary:active{background:#CFA254;transform:scale(.98)}\n.btn-primary[aria-disabled=\"true\"],.btn-primary:disabled{background:#3A3A32;color:#BDB8AA;cursor:not-allowed;transform:none}\n.btn-quiet{background:transparent;color:var(--text);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px;border:0;font:400 16px/1 var(--font-body);cursor:pointer}\n.btn-quiet:hover{color:var(--accent)}\n.field{display:block;width:100%;min-height:128px;padding:16px 18px;border-radius:var(--radius-control);background:var(--surface-2);color:var(--text);border:1.5px solid var(--line);font:400 16px/1.8 var(--font-body);resize:vertical}\n.field::placeholder{color:#8EA3A0}\n.field:hover{border-color:#6E9AA0}\n.field:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(228,183,103,.28)}\n.progress{height:8px;border-radius:999px;background:#20393D;overflow:hidden}\n.progress>span{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease}\n.flash{background:var(--surface-2);color:var(--text);border-radius:var(--radius-control);padding:12px 16px;font-size:14px}\n.flash[data-tone=\"error\"]{box-shadow:inset 0 0 0 1.5px #C7785F}\n.table{width:100%;border-collapse:collapse;font-size:15px}\n.table th,.table td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}\n.table th{font-family:var(--font-heading);font-weight:600;font-size:14px;color:var(--muted)}\n@media(max-width:900px){h1{font-size:clamp(28px,8vw,34px)}.section{padding:var(--s5) 0}.btn{min-height:52px;width:100%}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "heartnote-rewrite",
+    "situation-match",
+    "imagery-card",
+    "contact-message"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
+  "ogImage": "/images/rain-night-window.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "产品",
+    "links": [
+      {
+        "label": "首页",
+        "href": "/"
+      },
+      {
+        "label": "价格",
+        "href": "/pricing/"
+      },
+      {
+        "label": "心事档案",
+        "href": "/journal/"
+      }
+    ]
+  },
+  {
+    "title": "帮助与联系",
+    "links": [
+      {
+        "label": "联系我们",
+        "href": "/support/"
+      },
+      {
+        "label": "结果有疑问时写信",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "条款",
+    "links": [
+      {
+        "label": "隐私政策",
+        "href": "/privacy/"
+      },
+      {
+        "label": "服务条款",
+        "href": "/terms/"
+      }
+    ]
+  }
+],
+  "footerNote": "Same Rain 是独立运营的站点，与任何出版方、译者或角色版权方没有隶属或合作关系；页内引用的原话与篇名版权归原作者与出版方。这里不是心理咨询、诊断或治疗；遇到危险请联系当地急救或心理援助热线。"
+}
