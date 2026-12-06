@@ -110,74 +110,86 @@ const WORD: Record<Tag, Record<Lang, string[]>> = {
   },
 };
 
-const EVENT: Record<Tag, Record<Lang, [string, string]>> = {
-  "late-night-alone": {
-    zh: ["你说的是回到家、屋里没有人的那一刻", "那一刻是什么滋味，你自己最清楚"],
-    en: ["you are describing coming home to a place with nobody in it", "how that moment feels is something you know yourself"],
-    ja: ["家に帰って、誰もいない部屋に入った瞬間のことですね", "その瞬間がどんな味だったかは、あなた自身がいちばん知っています"],
-    ko: ["집에 돌아왔는데 아무도 없는 방에 들어선 순간을 말하고 있네요", "그 순간이 어떤 느낌이었는지는 당신이 가장 잘 압니다"],
-  },
-  overwork: {
-    zh: ["你说的是工作一直压着、人一天天被用没了", "累到那样是什么感觉，你自己清楚"],
-    en: ["you are describing work that keeps pressing on you", "what tiredness feels like at that point is yours to say"],
-    ja: ["仕事がずっと押しかけてくることを言っていますね", "その疲れがどんなものかは、あなた自身が知っています"],
-    ko: ["일이 계속 밀려오는 것을 말하고 있네요", "그 피로가 어떤 것인지는 당신이 알고 있습니다"],
-  },
-  "family-call": {
-    zh: ["你说的是给家里打电话、有话没说出口的那一次", "没说出口的那句是什么，只有你知道"],
-    en: ["you are describing a call home where something stayed unsaid", "what that sentence was is yours to know"],
-    ja: ["家に電話して、言わずに終わったことがあったということですね", "言えなかった言葉が何だったかは、あなただけが知っています"],
-    ko: ["집에 전화했는데 하지 못한 말이 있었던 일을 말하고 있네요", "하지 못한 그 말이 무엇이었는지는 당신만 압니다"],
-  },
-  "left-behind": {
-    zh: ["你说的是别人有了去处、自己还站在原地", "站在原地时是什么感受，你自己知道"],
-    en: ["you are describing others moving on while you stand where you are", "how that feels from where you stand is yours to say"],
-    ja: ["ほかの人が進んでいくなかで、自分だけが同じ場所に立っていることですね", "その場に立っている感じは、あなた自身が知っています"],
-    ko: ["다른 사람들은 나아가는데 나만 제자리에 서 있는 것을 말하고 있네요", "그 자리에 서 있는 느낌은 당신이 압니다"],
-  },
-  goodbye: {
-    zh: ["你说的是一个人从你的日子里退了出去", "他走后空出来的那一块是什么样子，只有你知道"],
-    en: ["you are describing someone stepping out of your days", "what the space they leave looks like is yours to know"],
-    ja: ["ある人があなたの日々から退いていったことですね", "その人が去ったあとの空白がどんなものかは、あなた自身が知っています"],
-    ko: ["한 사람이 당신의 하루에서 물러난 일을 말하고 있네요", "그 사람이 떠난 자리가 어떤지는 당신이 압니다"],
-  },
-  waiting: {
-    zh: ["你说的是结果还没下来、心一直吊着的这段时间", "吊着的时候是什么滋味，你自己知道"],
-    en: ["you are describing the time before an answer arrives, with your mind hanging on it", "what that waiting feels like is yours to say"],
-    ja: ["結果が出る前の、宙に吊られたような時間のことですね", "その待ち時間がどんなものかは、あなた自身が知っています"],
-    ko: ["결과가 나오기 전, 마음이 매달려 있는 시간을 말하고 있네요", "그 기다림이 어떤 것인지는 당신이 압니다"],
-  },
-  illness: {
-    zh: ["你说的是身体出问题、日子被它按了暂停", "身体不舒服时是什么感受，你自己最清楚"],
-    en: ["you are describing a body that stopped your days", "what it feels like in that body is yours to say"],
-    ja: ["体の具合で日常が止まってしまったことですね", "その体がどんな感じかは、あなた自身がいちばん知っています"],
-    ko: ["몸 때문에 하루가 멈춰 버린 일을 말하고 있네요", "그 몸이 어떤 느낌인지는 당신이 가장 잘 압니다"],
-  },
-  "self-doubt": {
-    zh: ["你说的是觉得自己不够好的那一刻", "那句话是你对自己说的，是什么分量只有你知道"],
-    en: ["you are describing the moment you judged yourself not good enough", "that sentence is your own, and its weight is yours to know"],
-    ja: ["自分はふさわしくないと思った瞬間のことですね", "その言葉がどれだけ重いかは、あなた自身が知っています"],
-    ko: ["자신이 부족하다고 느낀 순간을 말하고 있네요", "그 말이 얼마나 무거운지는 당신이 압니다"],
-  },
-  "move-away": {
-    zh: ["你说的是离开熟悉的地方、在新的城市里重新开始", "在新地方是什么滋味，你自己知道"],
-    en: ["you are describing leaving somewhere familiar to start again in a new city", "what that new place feels like is yours to say"],
-    ja: ["慣れた場所を離れ、新しい街でやり直していることですね", "新しい場所がどんな感じかは、あなた自身が知っています"],
-    ko: ["익숙한 곳을 떠나 새 도시에서 다시 시작하는 것을 말하고 있네요", "새로운 곳이 어떤 느낌인지는 당신이 압니다"],
-  },
-  lost: {
-    zh: ["你说的是站在路口、还没想清楚往哪走", "站在路口是什么感受，只有你知道"],
-    en: ["you are describing standing at a fork without knowing which way", "what standing there feels like is yours to say"],
-    ja: ["分かれ道に立って、どちらへ行くか決めかねていることですね", "その場に立つ感じは、あなた自身が知っています"],
-    ko: ["갈림길에 서서 어디로 갈지 아직 모르는 것을 말하고 있네요", "그 자리에 서 있는 느낌은 당신이 압니다"],
-  },
-  silence: {
-    zh: ["你说的是有话说不出口、也没有人问起", "没被问起的时候是什么滋味，你自己知道"],
-    en: ["you are describing something you could not say and nobody asked about", "what that silence is like is yours to say"],
-    ja: ["言えずに終わって、誰にも聞かれなかったことですね", "その静けさがどんなものかは、あなた自身が知っています"],
-    ko: ["말하지 못했고 아무도 묻지 않은 일을 말하고 있네요", "그 침묵이 어떤 것인지는 당신이 압니다"],
-  },
+// Connectives carry no fact: they only join the visitor's own words, so the
+// rewrite can never add a scene, a duration, a cause or a reassurance.
+// (D01: a rewrite that said "late at night", "empty too long" or "not you
+// overreacting" for "I worked late again and came home to an empty flat"
+// invented facts the site's identity forbids.)
+const JOIN: Record<Lang, { and: string; then: string; so: string; at: string }> = {
+  zh: { and: "，也", then: "，然后", so: "，于是", at: "时" },
+  en: { and: ", and ", then: ", then ", so: ", so ", at: " when " },
+  ja: { and: "、そして", then: "、それから", so: "、だから", at: "とき" },
+  ko: { and: ", 그리고 ", then: ", 그러고 나서 ", so: ", 그래서 ", at: " 때 " },
 };
+
+const SUFFIX = /[。！？!?.…，,、；;：:\s]+$/;
+
+function clause(text: string): string {
+  return text.trim().replace(SUFFIX, "");
+}
+
+function clean(raw: string): string {
+  return raw.replace(/\s+/g, " ").trim();
+}
+
+function cap(s: string): string {
+  return s ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+/** The visitor's own sentence(s), split at what they wrote, nothing added. */
+function parts(text: string): string[] {
+  return text
+    .split(/(?<=[。！？!?；;])\s*|(?<=\.)\s+(?=[A-Z])/)
+    .map(clause)
+    .filter((p) => p.length > 0);
+}
+
+/**
+ * Say the visitor's own sentence back, joined with neutral connectives only
+ * ("，也", ", and", "，然后"). A condition ("...的时候") becomes the head of the
+ * sentence, so the subject they wrote answers the same shape. No new fact, no
+ * advice, no comfort is ever added; the visitor can edit the line before it is
+ * drawn into the card.
+ */
+export function rewriteOf(raw: string, lang: Lang): string {
+  const text = clean(raw).replace(SUFFIX, "");
+  if (!text) return "";
+  const segs = parts(text);
+  const join = JOIN[lang];
+
+  if (segs.length >= 2) {
+    let head = segs[0];
+    const rest = segs.slice(1);
+    if (lang === "zh" || lang === "ja") {
+      if (/(的时候|时|なら|たら)$/.test(head)) return `${head}${rest.join(join.then)}`;
+      return `${head}${rest.map((r) => join.and + r).join("")}`;
+    }
+    if (lang === "ko") {
+      return `${segs.join(join.and)}`;
+    }
+    const first = cap(head);
+    return `${first}${rest.map((r) => join.and + r).join("")}`;
+  }
+
+  const one = segs[0];
+  if (!one) return text;
+
+  // One sentence: turn the visitor's scene condition into the head of the same
+  // shape where their own words allow it (zh "加班到深夜回家" + "屋里没人等我").
+  const scene = one.match(/^(.+?(?:的时候|时))([^，,。]{2,})$/) ;
+  if ((lang === "zh" || lang === "ja") && scene) {
+    return `${scene[1]}，${scene[2]}`;
+  }
+  const enScene = one.match(/^(when .+?|after .+?),? (i .+|my .+|we .+)$/i);
+  if (lang === "en" && enScene) {
+    return `${cap(enScene[1])}, ${enScene[2]}`;
+  }
+  const koScene = one.match(/^(.+?(?:는데|때)) ([^.]+)$/);
+  if (lang === "ko" && koScene) {
+    return `${koScene[1]}, ${koScene[2]}`;
+  }
+  return lang === "en" ? cap(one) : one;
+}
 
 const EMOTION: Record<Tag, Record<Lang, string>> = {
   "late-night-alone": { zh: "没着落", en: "adrift", ja: "ぽつんと", ko: "허전함" },
@@ -268,15 +280,7 @@ export function readNote(raw: string): Reading {
   const lang = detectLang(text);
   const { tag, ranked } = score(text, lang);
 
-  const core = text.replace(/[。.!！?？\s]+$/g, "");
-  const [event, feel] = EVENT[tag][lang];
-  const rewrite = lang === "zh"
-    ? `「${core}」——${event}。${feel}`
-    : lang === "ja"
-      ? `「${core}」——${event}。${feel}`
-      : lang === "ko"
-        ? `「${core}」——${event}. ${feel}`
-        : `"${core}" — ${event}. ${feel}`;
+  const rewrite = rewriteOf(text, lang);
 
   const matches: Match[] = [];
   for (const kind of KINDS) {

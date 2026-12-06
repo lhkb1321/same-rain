@@ -69,6 +69,7 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
       data-shipsite-contact
       data-capability="contact-message"
       data-operation="send"
+      data-state={state === "ok" ? "success" : state === "error" ? "error" : undefined}
       onSubmit={(e) => {
         e.preventDefault();
         void send();
@@ -132,6 +133,7 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
         className="btn-primary form-send"
         type="submit"
         data-tool-primary="start"
+        data-jtbd-action="contact-message"
         data-shipsite-action="contact-send"
         aria-busy={state === "sending"}
       >
@@ -141,6 +143,8 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
       <p
         className={state === "error" ? "form-status form-status--error" : "form-status"}
         data-shipsite-status
+        data-tool-output
+        data-state={state === "ok" ? "success" : state === "error" ? "error" : undefined}
         role="status"
         aria-live="polite"
       >

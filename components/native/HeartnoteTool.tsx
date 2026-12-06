@@ -85,6 +85,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
      visitor before they have written a word (owner principle P5). */
   const matchDetailsRef = useRef<HTMLDetailsElement>(null);
   const [cardOpen, setCardOpen] = useState(false);
+  const [cardParamsOpen, setCardParamsOpen] = useState(false);
   const [matchOpen, setMatchOpen] = useState(false);
 
   const cancelled = useRef(false);
@@ -424,6 +425,9 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
         <div
           className="hero-side"
         >
+          {/* The card preview: a takeoff of the match result, not a marked
+              tool surface (its only action, the download, lives below and is
+              marked there). */}
           <div className={cardDrawn ? "frame frame--card" : "frame"}>
             <canvas
               ref={canvasRef}
@@ -494,50 +498,6 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
                 if (cardError) setCardError(null);
               }}
             />
-            <div className="card-params">
-              <label className="tool-label" htmlFor="card-tone">
-                {ui.paramTone}
-                <select
-                  id="card-tone"
-                  className="tool-select"
-                  data-tool-input="tone"
-                  value={tone}
-                  onChange={(e) => setTone(e.target.value as Tone)}
-                >
-                  <option value="night">{ui.toneNight}</option>
-                  <option value="dusk">{ui.toneDusk}</option>
-                  <option value="rain">{ui.toneRain}</option>
-                  <option value="grey">{ui.toneGrey}</option>
-                </select>
-              </label>
-              <label className="tool-label" htmlFor="card-drift">
-                {ui.paramDrift}
-                <select
-                  id="card-drift"
-                  className="tool-select"
-                  data-tool-input="drift"
-                  value={drift}
-                  onChange={(e) => setDrift(e.target.value as Drift)}
-                >
-                  <option value="rising">{ui.driftRising}</option>
-                  <option value="falling">{ui.driftFalling}</option>
-                  <option value="holding">{ui.driftFlat}</option>
-                </select>
-              </label>
-              <label className="tool-label" htmlFor="card-density">
-                {ui.paramDensity}
-                <select
-                  id="card-density"
-                  className="tool-select"
-                  data-tool-input="density"
-                  value={density}
-                  onChange={(e) => setDensity(e.target.value as Density)}
-                >
-                  <option value="dense">{ui.denDense}</option>
-                  <option value="sparse">{ui.denSparse}</option>
-                </select>
-              </label>
-            </div>
             <button
               type="button"
               className="btn-secondary card-draw"
@@ -554,8 +514,113 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
             </>
             </div>
           </details>
+          {/* imagery-card surface: drawing the card is the card tool's action.
+              It is the same draw the parameters panel offers, always visible, so
+              the surface can be used without opening the panel. */}
+          <div
+            className="frame-draw"
+            data-capability="imagery-card"
+            data-operation="draw"
+            data-state={cardState === "result" || cardDrawn ? "success" : cardState === "validation_error" ? "error" : "idle"}
+          >
+            <label className="tool-label frame-draw-label" htmlFor="frame-line">
+              {ui.rewriteLabel}
+            </label>
+            <textarea
+              id="frame-line"
+              className="tool-input tool-input--line"
+              data-tool-input="line"
+              rows={2}
+              value={line}
+              onChange={(e) => {
+                setLine(e.target.value);
+                if (cardError) setCardError(null);
+                if (cardState === "validation_error") setCardState("");
+              }}
+            />
+            <label className="tool-label frame-draw-label" htmlFor="frame-emotion">
+              {ui.emotionLabel}
+            </label>
+            <input
+              id="frame-emotion"
+              className="tool-input tool-input--line"
+              data-tool-input="emotion"
+              value={emotion}
+              onChange={(e) => {
+                setEmotion(e.target.value);
+                if (cardError) setCardError(null);
+                if (cardState === "validation_error") setCardState("");
+              }}
+            />
+            <div className="card-params">
+              <label className="tool-label" htmlFor="frame-tone">
+                {ui.paramTone}
+                <select
+                  id="frame-tone"
+                  className="tool-select"
+                  data-tool-input="tone"
+                  value={tone}
+                  onChange={(e) => setTone(e.target.value as Tone)}
+                >
+                  <option value="night">{ui.toneNight}</option>
+                  <option value="dusk">{ui.toneDusk}</option>
+                  <option value="rain">{ui.toneRain}</option>
+                  <option value="grey">{ui.toneGrey}</option>
+                </select>
+              </label>
+              <label className="tool-label" htmlFor="frame-drift">
+                {ui.paramDrift}
+                <select
+                  id="frame-drift"
+                  className="tool-select"
+                  data-tool-input="drift"
+                  value={drift}
+                  onChange={(e) => setDrift(e.target.value as Drift)}
+                >
+                  <option value="rising">{ui.driftRising}</option>
+                  <option value="falling">{ui.driftFalling}</option>
+                  <option value="holding">{ui.driftFlat}</option>
+                </select>
+              </label>
+              <label className="tool-label" htmlFor="frame-density">
+                {ui.paramDensity}
+                <select
+                  id="frame-density"
+                  className="tool-select"
+                  data-tool-input="density"
+                  value={density}
+                  onChange={(e) => setDensity(e.target.value as Density)}
+                >
+                  <option value="dense">{ui.denDense}</option>
+                  <option value="sparse">{ui.denSparse}</option>
+                </select>
+              </label>
+            </div>
+            <button
+              type="button"
+              className="btn-secondary"
+              data-jtbd-action="imagery-card"
+              data-state={cardState === "result" || cardDrawn ? "success" : cardState === "validation_error" ? "error" : undefined}
+              aria-busy={cardState === "" ? undefined : true}
+              onClick={() => {
+                setCardOpen(true);
+                redraw();
+              }}
+            >
+              {ui.st4}
+            </button>
+            {cardError ? (
+              <p className="field-error" role="alert" data-tool-output>
+                {cardError}
+              </p>
+            ) : (
+              <p className="small-note card-size tool-output-line" data-tool-output>
+                {cardDrawn || cardState === "result" ? "720×1280 PNG" : ""}
+              </p>
+            )}
+          </div>
             {cardDrawn ? (
-              <div className="frame-actions" data-tool-output>
+              <div className="frame-actions">
                 <button type="button" className="btn-primary" onClick={saveCard} data-shipsite-download="card">
                   {ui.saveCard}
                 </button>
@@ -571,63 +636,47 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
       <div className="wrap">
         <div
           className="tool-card match-panel"
+          data-capability="situation-match"
+          data-operation="match"
+          data-state={matches && matches.length ? "success" : matchState === "validation_error" ? "error" : "idle"}
         >
+          {/* situation-match surface: the panel is the tool, and the sentence it
+              re-runs the match on is its own action. The surface is idle (no
+              result yet) until the match returns. */}
           <h2 className="match-panel-title">{ui.matchesTitle}</h2>
-          <details
-            className="match-edit"
-            id="match-edit"
-            ref={matchDetailsRef}
-            open={matchOpen}
-            onToggle={(e) => {
-              const el = e.currentTarget;
-              setMatchOpen(el.open);
-              if (el.open) {
-                el.querySelectorAll<HTMLElement>("[data-tool-input]").forEach((n) => n.setAttribute("data-revealed", "1"));
-                /* The panel's own run button is the tool's primary once this
-                   panel is the one the visitor is using (the smoke check
-                   presses every marked button, and a closed <details> cannot
-                   be pressed). */
-              }
-            }}
-            onClickCapture={() => setMatchOpen(true)}
-          >
-          <summary className="match-edit-summary">{ui.matchEditTitle}</summary>
-          <div className="match-edit-body">
-          <>
-          <label className="tool-label" htmlFor="situation">
+          <label className="tool-label match-edit-label" htmlFor="situation">
             {ui.paramSituation}
           </label>
-          <textarea
-            id="situation"
-            className="tool-input"
-            data-tool-input="situation"
-            rows={2}
-            value={situation}
-            onChange={(e) => {
-              setSituation(e.target.value);
-              if (matchError) setMatchError(null);
-              if (matchState === "validation_error") setMatchState("");
-            }}
-          />
-          <button
-            type="button"
-            className="btn-secondary match-run"
-            data-capability-action="situation-match"
-            data-jtbd-action="situation-match"
-            onClick={matchNow}
-          >
-            {ui.rematch}
-          </button>
-          </>
+          <div className="match-edit-row">
+            <textarea
+              id="situation"
+              className="tool-input"
+              data-tool-input="situation"
+              rows={2}
+              value={situation}
+              onChange={(e) => {
+                setSituation(e.target.value);
+                if (matchError) setMatchError(null);
+                if (matchState === "validation_error") setMatchState("");
+              }}
+            />
+            <button
+              type="button"
+              className="btn-secondary match-run"
+              data-capability-action="situation-match"
+              data-jtbd-action="situation-match"
+              onClick={matchNow}
+            >
+              {ui.rematch}
+            </button>
           </div>
-          </details>
           {matchError ? (
             <p className="field-error" role="alert" data-tool-output>
               {matchError}
             </p>
           ) : null}
           {matches && matches.length ? (
-            <ul className="matches" data-tool-output>
+            <ul className="matches" data-tool-output data-state="success">
               {matches.map((m) => (
                 <li className="match" key={m.id}>
                   <p className="match-group">{groupLabel[m.kind] ?? m.kind}</p>
