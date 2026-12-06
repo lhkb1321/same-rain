@@ -50,6 +50,7 @@ export default function HomePage({ route, content, config }: Props) {
 
         <section className="section closing">
           <div className="wrap">
+            <p className="closing-line">{ui.closingLine}</p>
             <a className="btn-primary closing-action" href="#tool">
               {ui.start}
             </a>

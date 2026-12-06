@@ -13,9 +13,16 @@ export type SiteChromeConfig = {
   nav?: NavLink[];
   footerGroups?: { title: string; links: NavLink[] }[];
   footerNote?: string;
+  contentUpdatedAt?: string;
   brandLogo?: string;
   brandName?: string;
 };
+
+function formatUpdated(iso: string): string {
+  const parts = iso.split("-");
+  if (parts.length !== 3) return iso;
+  return `${Number(parts[0])}年${Number(parts[1])}月${Number(parts[2])}日`;
+}
 
 function isCurrent(href: string, path: string): boolean {
   const clean = href.replace(/\/$/, "") || "/";
@@ -133,6 +140,12 @@ export function SiteFooter({ config }: { config: SiteChromeConfig }) {
         </p>
 
         <p className="footer-note">{config.footerNote}</p>
+        <p className="footer-note footer-updated">
+          内容最后更新：
+          <time dateTime={config.contentUpdatedAt ?? "2026-12-06"}>
+            {formatUpdated(config.contentUpdatedAt ?? "2026-12-06")}
+          </time>
+        </p>
       </div>
     </footer>
   );

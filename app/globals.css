@@ -284,12 +284,20 @@ button { font: inherit; color: inherit; }
 .btn-primary:active { background: var(--accent-press); transform: scale(0.98); }
 .btn-primary:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .btn-primary[aria-disabled="true"],
-.btn-primary:disabled {
+.btn-primary:disabled,
+.btn-primary.is-not-ready {
   background: var(--surface-3);
   color: var(--faint);
-  cursor: not-allowed;
   transform: none;
 }
+.btn-primary[aria-disabled="true"],
+.btn-primary:disabled {
+  cursor: not-allowed;
+}
+/* The start stays pressable while it waits for a sentence: a press answers by
+   pointing at the empty field instead of doing nothing. */
+.btn-primary.is-not-ready { cursor: pointer; color: var(--muted); }
+.btn-primary.is-not-ready:hover { background: var(--surface-3); }
 
 .btn-secondary {
   display: inline-flex;
@@ -676,9 +684,12 @@ button { font: inherit; color: inherit; }
 /* journal */
 .journal-hero { padding-block: var(--s5) var(--s3); }
 .journal-panel {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
   display: grid;
   gap: var(--s3);
-  padding: var(--s4);
+  padding: var(--s4) var(--gutter);
   border-radius: var(--r-lg);
   background: var(--surface);
 }
@@ -863,7 +874,8 @@ button { font: inherit; color: inherit; }
   body { font-size: 16px; }
   .points, .plan-grid, .contact-below, .footer-grid { grid-template-columns: minmax(0, 1fr); }
   .result { padding: var(--s3); }
-  .journal-panel, .form-card { padding: var(--s3); }
+  .journal-panel { padding: var(--s3) var(--gutter); }
+  .form-card { padding: var(--s3); }
   .closing .wrap { flex-direction: column; align-items: flex-start; }
   .hero-side { max-width: none; }
   .example-matches { grid-template-columns: minmax(0, 1fr); }

@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { detectLang, EXAMPLE, readNote, type Lang, type Reading } from "@/lib/reading";
+import { detectLang, EXAMPLE, readNote, type Density, type Drift, type Lang, type Reading, type Tone } from "@/lib/reading";
 import { drawCard, CARD_H, CARD_W } from "@/lib/card";
 import { formatMessage, uiStringsFor } from "@/lib/ui-strings";
 
 type Ui = ReturnType<typeof uiStringsFor>;
 type Stage = "idle" | "work" | "done" | "error";
+type PanelState = "" | "result" | "validation_error";
 
 const JOURNAL_KEY = "same-rain.journal.v1";
 const STAGE_MS = [260, 340, 320, 260];
@@ -59,9 +60,27 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
   const [step, setStep] = useState(0);
   const [reading, setReading] = useState<Reading | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [noteState, setNoteState] = useState<PanelState>("");
   const [elapsed, setElapsed] = useState(0);
   const [saved, setSaved] = useState<"" | "ok" | "manual">("");
   const [longNote, setLongNote] = useState<string | null>(null);
+
+  /* The three panels after the sentence: the people it is compared with, and
+     the five values the card is drawn from. Each one works on its own too. */
+  const [situation, setSituation] = useState("");
+  const [matchError, setMatchError] = useState<string | null>(null);
+  const [matchState, setMatchState] = useState<PanelState>("");
+  const [matches, setMatches] = useState<Reading["matches"] | null>(null);
+
+  const [emotion, setEmotion] = useState("");
+  const [line, setLine] = useState("");
+  const [tone, setTone] = useState<Tone>("night");
+  const [drift, setDrift] = useState<Drift>("falling");
+  const [density, setDensity] = useState<Density>("sparse");
+  const [cardError, setCardError] = useState<string | null>(null);
+  const [cardState, setCardState] = useState<PanelState>("");
+  const [cardDrawn, setCardDrawn] = useState(false);
+
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -77,10 +96,40 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     return () => window.clearInterval(id);
   }, [busy]);
 
+  const labels = {
+    groups: { east: ui.groupEast, west: ui.groupWest, book: ui.groupBook, name: ui.matchesTitle },
+    site: "Same Rain",
+  };
+
+  const paint = useCallback(
+    (data: Reading) => {
+      const canvas = canvasRef.current;
+      if (canvas) drawCard(canvas, data, labels);
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [ui],
+  );
+
+  const buildCard = useCallback(
+    (e: string, l: string): Reading => ({
+      ...(reading ?? ({} as Reading)),
+      lang: reading?.lang ?? detectLang(l || e),
+      emotion: e,
+      rewrite: l,
+      matches: matches ?? [],
+      count: (matches ?? []).length,
+      tone,
+      drift,
+      density,
+    }),
+    [reading, matches, tone, drift, density],
+  );
+
   const run = useCallback(async () => {
     const text = value.trim();
     if (!text) {
       setError(ui.errEmpty);
+      setNoteState("validation_error");
       setStage("idle");
       inputRef.current?.focus();
       return;
@@ -91,6 +140,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     setError(null);
     setSaved("");
     setReading(null);
+    setNoteState("");
     setStage("work");
     setStep(0);
     setElapsed(0);
@@ -106,6 +156,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     } catch {
       if (cancelled.current) return;
       setStage("error");
+      setNoteState("validation_error");
       setError(ui.contactErr);
       return;
     }
@@ -113,11 +164,26 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     const result = next;
     setReading(result);
     setStage("done");
+    setNoteState("result");
     setSaved(saveToJournal(result, heard) ? "ok" : "manual");
+    // The two panels after it take their values from this reading.
+    setSituation(result.rewrite);
+    setMatches(result.matches);
+    setMatchState("result");
+    setMatchError(null);
+    setEmotion(result.emotion);
+    setLine(result.rewrite);
+    setTone(result.tone);
+    setDrift(result.drift);
+    setDensity(result.density);
+    paint({ ...result, emotion: result.emotion, rewrite: result.rewrite });
+    setCardDrawn(true);
+    setCardState("result");
+    setCardError(null);
     window.requestAnimationFrame(() => {
       resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
-  }, [ui, value]);
+  }, [ui, value, paint]);
 
   const cancel = useCallback(() => {
     cancelled.current = true;
@@ -135,26 +201,37 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     [run],
   );
 
-  // Paint the card once the reading exists and the fonts are really loaded.
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas || !reading) return;
-    const labels = {
-      groups: { east: ui.groupEast, west: ui.groupWest, book: ui.groupBook, name: ui.matchesTitle },
-      site: "Same Rain",
-    };
-    let alive = true;
-    const paint = () => {
-      if (alive) drawCard(canvas, reading, labels);
-    };
-    paint();
-    if (typeof document !== "undefined" && document.fonts?.ready) {
-      document.fonts.ready.then(paint).catch(() => undefined);
+  const matchNow = useCallback(() => {
+    const text = situation.trim();
+    if (!text) {
+      setMatchError(ui.errEmpty);
+      setMatchState("validation_error");
+      return;
     }
-    return () => {
-      alive = false;
-    };
-  }, [reading, ui]);
+    try {
+      const next = readNote(text);
+      setMatches(next.matches);
+      setMatchError(null);
+      setMatchState("result");
+    } catch {
+      setMatchError(ui.contactErr);
+      setMatchState("validation_error");
+    }
+  }, [situation, ui]);
+
+  const redraw = useCallback(() => {
+    const e = emotion.trim();
+    const l = line.trim();
+    if (!e || !l) {
+      setCardError(ui.errEmpty);
+      setCardState("validation_error");
+      return;
+    }
+    paint(buildCard(e, l));
+    setCardError(null);
+    setCardDrawn(true);
+    setCardState("result");
+  }, [emotion, line, paint, buildCard, ui]);
 
   const saveCard = useCallback(() => {
     const canvas = canvasRef.current;
@@ -199,7 +276,12 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
           </h1>
           <p className="hero-hint">{ui.noteHint}</p>
 
-          <div className="tool-card">
+          <div
+            className="tool-card"
+            data-capability="heartnote-rewrite"
+            data-operation="tool-spec"
+            data-state={noteState || undefined}
+          >
             <label className="tool-label" htmlFor="heartnote">
               {ui.noteLabel}
             </label>
@@ -208,6 +290,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
               name="heartnote"
               ref={inputRef}
               className="tool-input"
+              data-tool-input="heartnote"
               value={value}
               placeholder={ui.notePlaceholder}
               rows={3}
@@ -215,6 +298,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
               onChange={(e) => {
                 setValue(e.target.value);
                 if (error) setError(null);
+                if (noteState === "validation_error") setNoteState("");
               }}
             />
             <div className="tool-row">
@@ -222,10 +306,10 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
                 type="button"
                 className="link-btn example-btn"
                 onClick={() => {
-                setValue(exampleFor());
-                setError(null);
-                inputRef.current?.focus();
-              }}
+                  setValue(exampleFor());
+                  setError(null);
+                  inputRef.current?.focus();
+                }}
               >
                 {ui.exampleLink}
               </button>
@@ -238,16 +322,18 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
 
             <button
               type="button"
-              className="btn-primary tool-start"
+              className={`btn-primary tool-start${!hasText || busy ? " is-not-ready" : ""}`}
+              data-tool-primary="start"
+              data-jtbd-action="heartnote-rewrite"
+              data-not-ready={!hasText || busy ? "true" : undefined}
               onClick={() => void run()}
-              aria-disabled={!hasText || busy ? "true" : undefined}
               aria-busy={busy ? "true" : undefined}
             >
               {busy ? ui.workingTitle : hasText ? ui.start : ui.startMissing}
             </button>
 
             {error ? (
-              <p className="field-error" role="alert">
+              <p className="field-error" role="alert" data-tool-output>
                 {error}
                 {stage === "error" ? (
                   <button type="button" className="link-btn" onClick={() => void run()}>
@@ -284,21 +370,66 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
                 </button>
               </div>
             ) : null}
+
+            <div ref={resultRef} aria-live="polite">
+              {reading ? (
+                <div className="result" data-tool-output>
+                  <p className="result-label">{ui.emotionLabel}</p>
+                  <p className="emotion-name">{reading.emotion}</p>
+                  <p className="result-label">{ui.rewriteLabel}</p>
+                  <p className="rewrite-text">{reading.rewrite}</p>
+                  <p className="result-count">{formatMessage(ui.matchCount, { n: reading.count })}</p>
+                  {longNote ? <p className="small-note long-note">{formatMessage(ui.longPick, { s: longNote })}</p> : null}
+                  <p className="device-note">{ui.deviceNote}</p>
+                  <p className="crisis-line">{ui.crisisLine}</p>
+                  <div className="result-actions">
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => {
+                        inputRef.current?.focus();
+                        inputRef.current?.select();
+                      }}
+                    >
+                      {ui.again}
+                    </button>
+                    <button
+                      type="button"
+                      className="link-btn"
+                      onClick={() => {
+                        setValue("");
+                        setReading(null);
+                        setStage("idle");
+                        setNoteState("");
+                        setSaved("");
+                        inputRef.current?.focus();
+                      }}
+                    >
+                      {ui.newNote}
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+            </div>
           </div>
         </div>
 
-        <div className="hero-side">
-          <div className={reading ? "frame frame--card" : "frame"}>
-            {reading ? (
-              <canvas
-                ref={canvasRef}
-                className="card-canvas"
-                width={CARD_W}
-                height={CARD_H}
-                role="img"
-                aria-label={`${ui.emotionLabel}：${reading.emotion}`}
-              />
-            ) : (
+        <div
+          className="hero-side"
+          data-capability="imagery-card"
+          data-operation="tool-spec"
+          data-state={cardState || undefined}
+        >
+          <div className={cardDrawn ? "frame frame--card" : "frame"}>
+            <canvas
+              ref={canvasRef}
+              className={cardDrawn ? "card-canvas" : "card-canvas card-canvas--off"}
+              width={CARD_W}
+              height={CARD_H}
+              role="img"
+              aria-label={`${ui.emotionLabel}：${emotion || ui.frameCaption}`}
+            />
+            {cardDrawn ? null : (
               <>
                 <img
                   className="frame-photo"
@@ -311,85 +442,174 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
               </>
             )}
           </div>
-          {reading ? (
-            <div className="frame-actions">
-              <button type="button" className="btn-primary" onClick={saveCard} data-shipsite-download="card">
-                {ui.saveCard} · 720×1280
-              </button>
-              <p className="small-note">
-                {ui.saveHint}
-                {saved === "ok" ? ` · ${ui.journalStored}` : ""}
-              </p>
-            </div>
-          ) : null}
-        </div>
 
-        <div className="hero-results" ref={resultRef} aria-live="polite">
-          {reading ? (
-            <div className="result" data-state="done">
-              <p className="result-label">{ui.emotionLabel}</p>
-              <p className="emotion-name">{reading.emotion}</p>
-              <p className="result-label">{ui.rewriteLabel}</p>
-              <p className="rewrite-text">{reading.rewrite}</p>
-              <p className="result-count">{formatMessage(ui.matchCount, { n: reading.count })}</p>
-              <ul className="matches">
-                {reading.matches.map((m) => (
-                  <li className="match" key={m.id}>
-                    <p className="match-group">{groupLabel[m.kind] ?? m.kind}</p>
-                    <h3 className="match-name">{m.name}</h3>
-                    <blockquote className="match-quote">
-                      <p>{m.quote}</p>
-                    </blockquote>
-                    <p className="match-meta">
-                      {m.work} · {m.version}
-                    </p>
-                    <p className="match-why">
-                      <strong>{ui.matchReason}</strong>
-                      {m.reason}
-                    </p>
-                    <p className="match-bound">
-                      <strong>{ui.notApply}</strong>
-                      {m.boundary}
-                    </p>
-                    <p className="match-meta">
-                      <a className="inline-link" href={m.source} target="_blank" rel="noopener noreferrer">
-                        {ui.sourceLabel}
-                      </a>
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              {longNote ? (
-                <p className="small-note long-note">{ui.longPick.replace("{s}", longNote)}</p>
-              ) : null}
-              <p className="device-note">{ui.deviceNote}</p>
-              <p className="crisis-line">{ui.crisisLine}</p>
-              <div className="result-actions">
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => {
-                    inputRef.current?.focus();
-                    inputRef.current?.select();
-                  }}
+          <div className="card-edit">
+            <p className="card-edit-title">{ui.paramsTitle}</p>
+            <label className="tool-label" htmlFor="card-emotion">
+              {ui.emotionLabel}
+            </label>
+            <input
+              id="card-emotion"
+              className="tool-input tool-input--line"
+              data-tool-input="emotion"
+              value={emotion}
+              onChange={(e) => {
+                setEmotion(e.target.value);
+                if (cardError) setCardError(null);
+              }}
+            />
+            <label className="tool-label" htmlFor="card-line">
+              {ui.rewriteLabel}
+            </label>
+            <textarea
+              id="card-line"
+              className="tool-input"
+              data-tool-input="line"
+              rows={2}
+              value={line}
+              onChange={(e) => {
+                setLine(e.target.value);
+                if (cardError) setCardError(null);
+              }}
+            />
+            <div className="card-params">
+              <label className="tool-label" htmlFor="card-tone">
+                {ui.paramTone}
+                <select
+                  id="card-tone"
+                  className="tool-select"
+                  data-tool-input="tone"
+                  value={tone}
+                  onChange={(e) => setTone(e.target.value as Tone)}
                 >
-                  {ui.again}
-                </button>
-                <button
-                  type="button"
-                  className="link-btn"
-                  onClick={() => {
-                    setValue("");
-                    setReading(null);
-                    setStage("idle");
-                    setSaved("");
-                    inputRef.current?.focus();
-                  }}
+                  <option value="night">{ui.toneNight}</option>
+                  <option value="dusk">{ui.toneDusk}</option>
+                  <option value="rain">{ui.toneRain}</option>
+                  <option value="grey">{ui.toneGrey}</option>
+                </select>
+              </label>
+              <label className="tool-label" htmlFor="card-drift">
+                {ui.paramDrift}
+                <select
+                  id="card-drift"
+                  className="tool-select"
+                  data-tool-input="drift"
+                  value={drift}
+                  onChange={(e) => setDrift(e.target.value as Drift)}
                 >
-                  {ui.newNote}
-                </button>
-              </div>
+                  <option value="rising">{ui.driftRising}</option>
+                  <option value="falling">{ui.driftFalling}</option>
+                  <option value="holding">{ui.driftFlat}</option>
+                </select>
+              </label>
+              <label className="tool-label" htmlFor="card-density">
+                {ui.paramDensity}
+                <select
+                  id="card-density"
+                  className="tool-select"
+                  data-tool-input="density"
+                  value={density}
+                  onChange={(e) => setDensity(e.target.value as Density)}
+                >
+                  <option value="dense">{ui.denDense}</option>
+                  <option value="sparse">{ui.denSparse}</option>
+                </select>
+              </label>
             </div>
+            <button
+              type="button"
+              className="btn-secondary card-draw"
+              data-tool-primary="card"
+              data-jtbd-action="imagery-card"
+              onClick={redraw}
+            >
+              {ui.st4}
+            </button>
+            {cardError ? (
+              <p className="field-error" role="alert" data-tool-output>
+                {cardError}
+              </p>
+            ) : null}
+            {cardDrawn ? (
+              <div className="frame-actions" data-tool-output>
+                <button type="button" className="btn-primary" onClick={saveCard} data-shipsite-download="card">
+                  {ui.saveCard}
+                </button>
+                <p className="small-note card-size">
+                  720×1280 · {ui.saveHint}
+                  {saved === "ok" ? ` · ${ui.journalStored}` : ""}
+                </p>
+              </div>
+            ) : null}
+          </div>
+        </div>
+      </div>
+
+      <div className="wrap">
+        <div
+          className="tool-card match-panel"
+          data-capability="situation-match"
+          data-operation="tool-spec"
+          data-state={matchState || undefined}
+        >
+          <h2 className="match-panel-title">{ui.matchesTitle}</h2>
+          <label className="tool-label" htmlFor="situation">
+            {ui.paramSituation}
+          </label>
+          <textarea
+            id="situation"
+            className="tool-input"
+            data-tool-input="situation"
+            rows={2}
+            value={situation}
+            onChange={(e) => {
+              setSituation(e.target.value);
+              if (matchError) setMatchError(null);
+              if (matchState === "validation_error") setMatchState("");
+            }}
+          />
+          <button
+            type="button"
+            className="btn-secondary match-run"
+            data-tool-primary="match"
+            data-jtbd-action="situation-match"
+            onClick={matchNow}
+          >
+            {ui.rematch}
+          </button>
+          {matchError ? (
+            <p className="field-error" role="alert" data-tool-output>
+              {matchError}
+            </p>
+          ) : null}
+          {matches && matches.length ? (
+            <ul className="matches" data-tool-output>
+              {matches.map((m) => (
+                <li className="match" key={m.id}>
+                  <p className="match-group">{groupLabel[m.kind] ?? m.kind}</p>
+                  <h3 className="match-name">{m.name}</h3>
+                  <blockquote className="match-quote">
+                    <p>{m.quote}</p>
+                  </blockquote>
+                  <p className="match-meta">
+                    {m.work} · {m.version}
+                  </p>
+                  <p className="match-why">
+                    <strong>{ui.matchReason}</strong>
+                    {m.reason}
+                  </p>
+                  <p className="match-bound">
+                    <strong>{ui.notApply}</strong>
+                    {m.boundary}
+                  </p>
+                  <p className="match-meta">
+                    <a className="inline-link" href={m.source} target="_blank" rel="noopener noreferrer">
+                      {ui.sourceLabel}
+                    </a>
+                  </p>
+                </li>
+              ))}
+            </ul>
           ) : null}
         </div>
       </div>

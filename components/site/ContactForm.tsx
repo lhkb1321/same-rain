@@ -66,6 +66,8 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
     <form
       className={compact ? "form-card form-card--compact" : "form-card"}
       data-shipsite-contact
+      data-capability="contact-message"
+      data-operation="send"
       onSubmit={(e) => {
         e.preventDefault();
         void send();

@@ -37,9 +37,7 @@ export default function JournalPage({ route, content, config }: Props) {
           ) : null}
         </header>
 
-        <div className="wrap">
-          <JournalEntries ui={ui} />
-        </div>
+        <JournalEntries ui={ui} />
 
         {sections.map((s, i) => (
           <section

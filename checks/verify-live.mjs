@@ -29,10 +29,9 @@ function record(name, good, detail) {
 }
 
 const AGAIN = ["换个说法", "another way", "別の言い方", "다른 말로"];
-const resultThere = () => {
-  const text = (document.querySelector("main")?.innerText || "").toLowerCase();
-  return window.__srAgain.some((w) => text.includes(w.toLowerCase()));
-};
+/** The result is the tool's own answered state, not a sentence about the tool
+ *  that the copy below the tool happens to contain. */
+const resultThere = () => !!document.querySelector('#tool .result[data-state="done"], #tool [data-state="done"]');
 
 function fixtures() {
   const raw = process.env.SHIPSITE_FIXTURES;
@@ -94,7 +93,7 @@ async function coreFlow(page, label, sentence) {
   await page.waitForSelector("textarea", { timeout: 20000 });
   await measureOverflow(page, `${label} /`);
 
-  const primary = page.locator('main button[aria-disabled]').first();
+  const primary = page.locator('#tool [data-tool-primary]').first();
   const notReady = await primary.getAttribute("aria-disabled");
   record(`${label} start waits for input`, notReady === "true", `aria-disabled=${notReady}`);
 
@@ -143,17 +142,19 @@ async function coreFlow(page, label, sentence) {
     record(`${label} save control`, false, "no save control after the result");
   }
 
-  const again = page.locator("main button").filter({ hasText: /换个说法|another way|別の言い方|다른 말로/i }).first();
+  const again = page.locator("#tool button").filter({ hasText: /换个说法|another way|別の言い方|다른 말로/i }).first();
   if (await again.count()) {
     await again.click();
-    await page.waitForFunction(resultThere, null, { timeout: 150000 });
-    record(`${label} re-run once`, true, "result returned");
+    const focused = await page.evaluate(() => document.activeElement?.tagName === "TEXTAREA");
+    await primary.click();
+    await waitForResult(page);
+    record(`${label} re-run once`, focused && (await page.evaluate(resultThere)), `field focused: ${focused}, result returned`);
   } else {
     record(`${label} re-run control`, false, "no re-run control");
   }
 
   const journal = await page.evaluate(() => {
-    const raw = localStorage.getItem("same-rain.journal");
+    const raw = localStorage.getItem("same-rain.journal.v1") || localStorage.getItem("same-rain.journal");
     if (!raw) return { entries: 0 };
     try {
       const list = JSON.parse(raw);
@@ -215,24 +216,58 @@ async function run() {
     await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
     await page.waitForSelector("textarea", { timeout: 20000 });
     await page.locator("textarea").first().fill(fixture.text);
-    await page.locator("main button[aria-disabled]").first().click();
+    await page.locator("#tool [data-tool-primary]").first().click();
     let finished = true;
     try {
       await waitForResult(page, 480000);
     } catch {
       finished = false;
     }
-    const detail = await page.evaluate(() => (document.querySelector("main")?.innerText || "").slice(0, 120));
-    const good = finished && (await page.evaluate(resultThere));
-    report.realInput.push({
-      tool: "heartnote-rewrite",
-      fixtures: [fixture.name],
-      ok: good,
-      finished,
-      seconds: Math.round((Date.now() - started) / 1000),
-      detail: good ? "a reading came back from the 2,065-word story" : detail,
+    const read = await page.evaluate(() => {
+      const q = (s) => (document.querySelector(s)?.textContent || "").trim();
+      const canvas = document.querySelector("#tool canvas");
+      let painted = false;
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        const data = ctx?.getImageData(0, 0, canvas.width, canvas.height).data;
+        if (data) {
+          const seen = new Set();
+          for (let i = 0; i < data.length; i += 4 * 997) seen.add(`${data[i]},${data[i + 1]},${data[i + 2]}`);
+          painted = seen.size > 3;
+        }
+      }
+      return {
+        emotion: q("#tool .emotion-name"),
+        rewrite: q("#tool .rewrite-text"),
+        matches: document.querySelectorAll("#tool li.match").length,
+        quotes: Array.from(document.querySelectorAll("#tool .match-quote")).filter((e) => (e.textContent || "").trim().length > 12).length,
+        picked: q("#tool .long-note"),
+        painted,
+        cardSize: canvas ? `${canvas.width}x${canvas.height}` : "",
+      };
     });
-    if (!good) failed = true;
+    const good = finished && (await page.evaluate(resultThere));
+    const seconds = Math.round((Date.now() - started) / 1000);
+    const base = { fixtures: [fixture.name], finished, seconds };
+    report.realInput.push({
+      ...base,
+      tool: "heartnote-rewrite",
+      ok: good && read.emotion.length >= 2 && read.emotion.length <= 4 && read.rewrite.length > 8,
+      detail: good ? `emotion "${read.emotion}", rewrite ${read.rewrite.length} chars` : "no result",
+    });
+    report.realInput.push({
+      ...base,
+      tool: "situation-match",
+      ok: good && read.matches >= 3 && read.quotes >= 3,
+      detail: `${read.matches} figures, ${read.quotes} with a quote`,
+    });
+    report.realInput.push({
+      ...base,
+      tool: "imagery-card",
+      ok: good && read.painted && read.cardSize === "720x1280",
+      detail: `card canvas ${read.cardSize}, painted ${read.painted}, picked sentence ${read.picked.length} chars`,
+    });
+    if (!good || read.matches < 3 || !read.painted) failed = true;
   }
 
   await coreFlow(page, "desktop", "加班到深夜回家，屋里没人等我");
@@ -241,10 +276,10 @@ async function run() {
   // Desktop first-screen rule: inputs, start, result, save inside 900px after a run.
   await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded" });
   await page.locator("textarea").first().fill("周五下班，电梯里只有我一个人，忽然不想回家");
-  await page.locator("main button[aria-disabled]").first().click();
+  await page.locator("#tool [data-tool-primary]").first().click();
   await waitForResult(page);
   const inside = await page.evaluate(() => {
-    const els = Array.from(document.querySelectorAll("textarea, main button[aria-disabled], main button, main a")).filter(
+    const els = Array.from(document.querySelectorAll("#tool textarea, #tool button, #tool a")).filter(
       (el) => (el.textContent || "").trim().length > 0 || el.tagName === "TEXTAREA",
     );
     const out = els
@@ -272,7 +307,7 @@ async function run() {
   await coreFlow(mobilePage, "phone", "下班回家，灯是黑的，没人问今天怎么样");
   await contactFlow(mobilePage);
   const seen = await mobilePage.evaluate(() => {
-    const el = document.querySelector("main button[aria-disabled], main textarea");
+    const el = document.querySelector("#tool [data-tool-primary], main textarea");
     if (!el) return null;
     const r = el.getBoundingClientRect();
     return { bottom: r.bottom, height: window.innerHeight };
