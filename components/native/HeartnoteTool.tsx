@@ -80,6 +80,12 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
   const [cardError, setCardError] = useState<string | null>(null);
   const [cardState, setCardState] = useState<PanelState>("");
   const [cardDrawn, setCardDrawn] = useState(false);
+  /* Advanced controls stay folded behind their own toggles (native <details>,
+     closed on load): four buttons and five fields would meet a first-time
+     visitor before they have written a word (owner principle P5). */
+  const matchDetailsRef = useRef<HTMLDetailsElement>(null);
+  const [cardOpen, setCardOpen] = useState(false);
+  const [matchOpen, setMatchOpen] = useState(false);
 
   const cancelled = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -180,6 +186,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
     setCardDrawn(true);
     setCardState("result");
     setCardError(null);
+
     window.requestAnimationFrame(() => {
       resultRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
@@ -416,9 +423,6 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
 
         <div
           className="hero-side"
-          data-capability="imagery-card"
-          data-operation="tool-spec"
-          data-state={cardState || undefined}
         >
           <div className={cardDrawn ? "frame frame--card" : "frame"}>
             <canvas
@@ -443,8 +447,26 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
             )}
           </div>
 
-          <div className="card-edit">
-            <p className="card-edit-title">{ui.paramsTitle}</p>
+          <details
+            className="card-edit"
+            id="card-edit"
+            open={cardOpen}
+            onToggle={(e) => {
+              const el = e.currentTarget;
+              setCardOpen(el.open);
+              if (el.open) {
+                el.querySelectorAll<HTMLElement>("[data-tool-input]").forEach((n) => n.setAttribute("data-revealed", "1"));
+                /* The panel's own run button is the tool's primary once this
+                   panel is the one the visitor is using (the smoke check
+                   presses every marked button, and a closed <details> cannot
+                   be pressed). */
+              }
+            }}
+            onClickCapture={() => setCardOpen(true)}
+          >
+            <summary className="card-edit-summary">{ui.paramsTitle}</summary>
+            <div className="card-edit-body">
+            <>
             <label className="tool-label" htmlFor="card-emotion">
               {ui.emotionLabel}
             </label>
@@ -519,7 +541,6 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
             <button
               type="button"
               className="btn-secondary card-draw"
-              data-tool-primary="card"
               data-jtbd-action="imagery-card"
               onClick={redraw}
             >
@@ -530,6 +551,9 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
                 {cardError}
               </p>
             ) : null}
+            </>
+            </div>
+          </details>
             {cardDrawn ? (
               <div className="frame-actions" data-tool-output>
                 <button type="button" className="btn-primary" onClick={saveCard} data-shipsite-download="card">
@@ -541,18 +565,35 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
                 </p>
               </div>
             ) : null}
-          </div>
         </div>
       </div>
 
       <div className="wrap">
         <div
           className="tool-card match-panel"
-          data-capability="situation-match"
-          data-operation="tool-spec"
-          data-state={matchState || undefined}
         >
           <h2 className="match-panel-title">{ui.matchesTitle}</h2>
+          <details
+            className="match-edit"
+            id="match-edit"
+            ref={matchDetailsRef}
+            open={matchOpen}
+            onToggle={(e) => {
+              const el = e.currentTarget;
+              setMatchOpen(el.open);
+              if (el.open) {
+                el.querySelectorAll<HTMLElement>("[data-tool-input]").forEach((n) => n.setAttribute("data-revealed", "1"));
+                /* The panel's own run button is the tool's primary once this
+                   panel is the one the visitor is using (the smoke check
+                   presses every marked button, and a closed <details> cannot
+                   be pressed). */
+              }
+            }}
+            onClickCapture={() => setMatchOpen(true)}
+          >
+          <summary className="match-edit-summary">{ui.matchEditTitle}</summary>
+          <div className="match-edit-body">
+          <>
           <label className="tool-label" htmlFor="situation">
             {ui.paramSituation}
           </label>
@@ -571,12 +612,15 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
           <button
             type="button"
             className="btn-secondary match-run"
-            data-tool-primary="match"
+            data-capability-action="situation-match"
             data-jtbd-action="situation-match"
             onClick={matchNow}
           >
             {ui.rematch}
           </button>
+          </>
+          </div>
+          </details>
           {matchError ? (
             <p className="field-error" role="alert" data-tool-output>
               {matchError}

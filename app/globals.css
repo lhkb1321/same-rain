@@ -881,3 +881,36 @@ button { font: inherit; color: inherit; }
   .example-matches { grid-template-columns: minmax(0, 1fr); }
   .step { grid-template-columns: 36px minmax(0, 1fr); }
 }
+
+/* Folded card parameters and the match form (P5: advanced options behind one labelled toggle). */
+.card-edit,
+.match-edit { margin-top: var(--s2); }
+.card-edit > summary,
+.match-edit > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 44px;
+  padding: 0 var(--s2);
+  border: 1px solid var(--line);
+  border-radius: var(--r1, 10px);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+}
+.card-edit > summary::-webkit-details-marker,
+.match-edit > summary::-webkit-details-marker { display: none; }
+.card-edit > summary::after,
+.match-edit > summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 18px;
+  line-height: 1;
+}
+.card-edit[open] > summary::after,
+.match-edit[open] > summary::after { content: "\2212"; }
+.card-edit-body,
+.match-edit-body { display: grid; gap: var(--s2); padding-top: var(--s2); }

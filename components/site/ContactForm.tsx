@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 type Ui = ReturnType<typeof uiStringsFor>;
@@ -13,7 +13,8 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * The fields, names and the status line are the contract QA drives.
  */
 export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?: boolean }) {
-  const id = useId();
+  // The ids are the tool spec's own (topic / message / reply), stable and
+  // never React-generated: the acceptance sample fills them by id.
   const [topic, setTopic] = useState("rewrite");
   const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
@@ -74,13 +75,14 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
       }}
     >
       <div className="form-row">
-        <label className="form-label" htmlFor={`${id}-topic`}>
+        <label className="form-label" htmlFor="topic">
           {ui.contactTopic}
         </label>
         <div className="select-wrap">
           <select
             className="field"
-            id={`${id}-topic`}
+            id="topic"
+            data-tool-input="topic"
             name="topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
@@ -95,12 +97,13 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
       </div>
 
       <div className="form-row">
-        <label className="form-label" htmlFor={`${id}-message`}>
+        <label className="form-label" htmlFor="message">
           {ui.contactMessage}
         </label>
         <textarea
           className="field field-area"
-          id={`${id}-message`}
+          id="message"
+          data-tool-input="message"
           name="message"
           rows={6}
           placeholder={ui.contactMessagePlaceholder}
@@ -110,13 +113,14 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
       </div>
 
       <div className="form-row">
-        <label className="form-label" htmlFor={`${id}-email`}>
+        <label className="form-label" htmlFor="reply">
           {ui.contactEmail}
         </label>
         <input
           className="field"
-          id={`${id}-email`}
-          name="email"
+          id="reply"
+          data-tool-input="reply"
+          name="reply"
           type="email"
           autoComplete="email"
           value={email}
@@ -124,7 +128,13 @@ export default function ContactForm({ ui, compact = false }: { ui: Ui; compact?:
         />
       </div>
 
-      <button className="btn-primary form-send" type="submit" aria-busy={state === "sending"}>
+      <button
+        className="btn-primary form-send"
+        type="submit"
+        data-tool-primary="start"
+        data-shipsite-action="contact-send"
+        aria-busy={state === "sending"}
+      >
         {state === "sending" ? ui.contactSending : ui.contactSend}
       </button>
 
