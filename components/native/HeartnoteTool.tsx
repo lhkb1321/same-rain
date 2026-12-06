@@ -373,7 +373,7 @@ export default function HeartnoteTool({ h1, ui }: { h1: string; ui: Ui }) {
 
             <div ref={resultRef} aria-live="polite">
               {reading ? (
-                <div className="result" data-tool-output>
+                <div className="result" data-tool-output data-reading-lang={reading.lang}>
                   <p className="result-label">{ui.emotionLabel}</p>
                   <p className="emotion-name">{reading.emotion}</p>
                   <p className="result-label">{ui.rewriteLabel}</p>

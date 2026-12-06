@@ -685,11 +685,11 @@ button { font: inherit; color: inherit; }
 .journal-hero { padding-block: var(--s5) var(--s3); }
 .journal-panel {
   width: 100%;
-  max-width: var(--wrap);
+  max-width: calc(var(--wrap) - 2 * var(--gutter));
   margin-inline: auto;
   display: grid;
   gap: var(--s3);
-  padding: var(--s4) var(--gutter);
+  padding: var(--s4);
   border-radius: var(--r-lg);
   background: var(--surface);
 }
