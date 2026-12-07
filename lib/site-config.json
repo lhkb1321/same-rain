@@ -48,7 +48,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Same Rain pricing: free today, no paid plan on sale",
-      "description": "Reading, replying, drawing and matching are free and unlimited today. No price is shown and no plan is for sale: nothing on this site asks you for money.",
+      "description": "Reading, replying, drawing and matching are free today. No price is shown and no plan is for sale: nothing on this site asks you for money.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1254,10 +1254,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "plan_not_ready",
-    "deferred": []
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1537,5 +1533,9 @@
       ]
     }
   ],
-  "footerNote": "Same Rain is run by one independent person. It is not part of any clinic, hospital, hotline or brand; it does not diagnose or treat, and it is not an emergency service. The reading and the reply happen on your device, and the sentences you write are not uploaded."
+  "footerNote": "Same Rain is run by one independent person. It is not part of any clinic, hospital, hotline or brand; it does not diagnose or treat, and it is not an emergency service. The reading and the reply happen on your device, and the sentences you write are not uploaded.",
+  "freeFirstLaunch": {
+    "reason": "plan_not_ready",
+    "deferred": []
+  }
 }
