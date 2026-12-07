@@ -131,7 +131,13 @@ export function HeartnoteTool({ t }: { t: ToolStrings }) {
   const count = [...text].length;
 
   return (
-    <div className="stage" data-phase={phase} data-state={phase === "done" ? "result" : phase}>
+    <div
+      className="stage"
+      data-capability="heartnote-response"
+      data-operation="tool-spec"
+      data-phase={phase}
+      data-state={phase === "done" ? "result" : phase}
+    >
       <form className="toolcard" onSubmit={run} noValidate>
         <label className="field-label" htmlFor="heartnote">
           {t.label}
@@ -139,6 +145,7 @@ export function HeartnoteTool({ t }: { t: ToolStrings }) {
         <textarea
           id="heartnote"
           name="note"
+          data-tool-input="source"
           ref={inputRef}
           className="field note-field"
           value={text}
@@ -162,13 +169,14 @@ export function HeartnoteTool({ t }: { t: ToolStrings }) {
             type="submit"
             className="btn btn-primary"
             data-tool-primary
-            aria-disabled={ready ? undefined : "true"}
+            data-jtbd-action="respond"
           >
             {phase === "working" ? t.primaryWorking : ready ? t.primaryReady : t.primaryIdle}
           </button>
           <button
             type="button"
             className="link-quiet"
+            data-shipsite-example
             onClick={() => {
               setText(t.exampleText);
               setError(null);
