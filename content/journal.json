@@ -1,0 +1,114 @@
+{
+  "title": "Same Rain 心事档案：你写过的句子与图，只在这台设备上",
+  "description": "心事档案按日期倒序列出你写过的句子、收到的回应、情绪意象图和相似条目，可以单条删除或一次清空。内容不上传服务器。",
+  "h1": "心事档案：你写过的句子与图",
+  "heroText": "每写完一句心事，Same Rain 就把这句话、三行回应、那张情绪意象图和找出的相似条目一起存进这台设备上的心事档案，最新的排在最前。这里没有账号，也没有云端备份，你删掉什么，这里就少什么。它像一本只放在自己手里的树洞笔记。",
+  "ctas": [
+    {
+      "label": "再写一句心事",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "读隐私政策",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "entries",
+      "title": "一条记录里有哪几项",
+      "body": "一条记录对应一轮完整的匹配，不是你随手存的片段。",
+      "items": [
+        {
+          "title": "你写下的句子",
+          "body": "原文照存，包括你当时打出的错字和停顿，不改写、不美化。"
+        },
+        {
+          "title": "三行回应",
+          "body": "说出情绪的第一行、用你自己的词重述感受的第二行、今天能做的一个小动作的第三行。"
+        },
+        {
+          "title": "情绪意象图",
+          "body": "1080×1350 的那张抽象图，与本机下载的 PNG 是同一张，随时可以重新下载。"
+        },
+        {
+          "title": "相似条目",
+          "body": "每轮找出的最多 3 条相似心事，连同来源链接与收录日期一起留在记录里；不足 3 条时存实际条数。"
+        },
+        {
+          "title": "写入时间",
+          "body": "这一轮完成时的时间。档案按它从新到旧排列，所以列表最上面永远是你最近写的那句。"
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "title": "删除与清空",
+      "body": "删掉是立刻生效的：点单条删除，这一轮就消失；点全部清空，整本心事档案连同图片一起没了。两者都没有回收站，删了找不回来。",
+      "items": [
+        {
+          "title": "为什么是本地删除",
+          "body": "记录只在这台设备的浏览器存储里，删除就是从这里移除，没有服务器上的副本等它同步。"
+        },
+        {
+          "title": "换设备或清了浏览器数据",
+          "body": "档案不会跟着你走，也不会从别处恢复。换手机、换浏览器、清缓存，之前的记录都会消失。"
+        },
+        {
+          "title": "删完还想再写",
+          "body": "清空不影响使用：回到首页写出新的一句，新的一轮就会重新出现在这里。记录出错需要核对时，到[联系我们](/contact/)页面的留言表单里说明当时写的内容。"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "心事档案会上传到 Same Rain 的服务器吗？",
+      "answer": "不会。句子、回应、图片和相似条目都写在这台设备的浏览器存储里，本站服务器上没有这份档案，所以你在别的设备上看不到它，别人也看不到。"
+    },
+    {
+      "question": "为什么不能按情绪筛选，也不能导出成文件？",
+      "answer": "心事档案现在只提供按日期倒序排列、单条删除和全部清空三种操作，没有筛选和导出。功能没做好之前，页面不会先放一个点了没反应的按钮。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/journal/",
+        "name": "Same Rain 心事档案：你写过的句子与图",
+        "description": "心事档案按日期倒序列出你写过的句子、收到的回应、情绪意象图和相似条目，可以单条删除或一次清空。内容不上传服务器。",
+        "inLanguage": "zh-Hans",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/journal/#app",
+        "name": "Same Rain 心事档案",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "网页浏览器",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "featureList": [
+          "按日期倒序列出每一轮心事",
+          "保存三行回应、情绪意象图与相似条目",
+          "单条删除",
+          "全部清空"
+        ]
+      }
+    ]
+  },
+  "hero": {
+    "src": "/images/journal-notebook-open.png",
+    "alt": "床上摊开的空白笔记本和一支笔",
+    "caption": "心事档案像一本只放在自己手里的本子。",
+    "credit": "Anete Lusina via Pexels",
+    "sourceUrl": "https://www.pexels.com/photo/empty-agenda-with-pen-on-crumpled-bed-in-house-4792344/"
+  }
+}

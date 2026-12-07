@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-06T11:41:30.740Z",
+  "assets": {
+    "/images/desk-lamp-notebook.png": {
+      "path": "/images/desk-lamp-notebook.png",
+      "width": 1733,
+      "height": 1300,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#020201",
+        "#1c120d",
+        "#2b2118",
+        "#1b1d1b",
+        "#1a0707"
+      ],
+      "contentDescription": "A person in a plaid shirt writing in a notebook at a desk, illuminated by a bright desk lamp. Open books are on the table.",
+      "subjectTags": [
+        "studying",
+        "desk-lamp",
+        "notebook",
+        "night",
+        "reading"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T11:41:30.740Z",
+      "sourceEtag": "9b03ce6fa6ca1308268de5e2d5e728bc"
+    },
+    "/images/journal-notebook-open.png": {
+      "path": "/images/journal-notebook-open.png",
+      "width": 1880,
+      "height": 1255,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b5b7b8",
+        "#c3c7c9",
+        "#bbbec1",
+        "#bdc1c4",
+        "#aca8a4"
+      ],
+      "contentDescription": "An open, blank notebook with a gold-toned pen lying across its right page rests on white striped bedding; a blurred wall or headboard is visible behind it.",
+      "subjectTags": [
+        "notebook",
+        "pen",
+        "bedding",
+        "bed",
+        "open-pages",
+        "soft-light"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 87,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T11:41:30.740Z",
+      "sourceEtag": "5971dcad2caaae800fef545f9b0389db"
+    },
+    "/images/night-bus-window.png": {
+      "path": "/images/night-bus-window.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#020505",
+        "#151b21",
+        "#0e151c",
+        "#030b14",
+        "#202323"
+      ],
+      "contentDescription": "Nighttime view of a bus exterior with a person visible through a lit window. The words 'rgy bus' are on the side.",
+      "subjectTags": [
+        "bus",
+        "night",
+        "window",
+        "silhouette",
+        "transit"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T11:41:30.740Z",
+      "sourceEtag": "35a24894e1de1451644f3755e160c1ab"
+    },
+    "/images/rain-night-window.png": {
+      "path": "/images/rain-night-window.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#243c35",
+        "#28423c",
+        "#182d27",
+        "#2d4944",
+        "#395954"
+      ],
+      "contentDescription": "Close-up of water droplets on a dark glass surface, with blurred light reflections in the background.",
+      "subjectTags": [
+        "rain",
+        "window",
+        "water-droplets",
+        "night",
+        "close-up"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T11:41:30.740Z",
+      "sourceEtag": "b36781aab2f79571515c323cb2bbb2fc"
+    },
+    "/images/rainy-city-street.png": {
+      "path": "/images/rainy-city-street.png",
+      "width": 1006,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#060d13",
+        "#192a38",
+        "#454b58",
+        "#131d26",
+        "#0b1419"
+      ],
+      "contentDescription": "A wet city street at night reflecting ambient light. Tall glass buildings line both sides of the road under a dark sky.",
+      "subjectTags": [
+        "city",
+        "night",
+        "rain",
+        "street",
+        "reflections",
+        "buildings"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "atmospheric-background",
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T11:41:30.740Z",
+      "sourceEtag": "312a30ddba8f0cb3ad03e4314eea4eb1"
+    },
+    "/images/writing-letter-desk.png": {
+      "path": "/images/writing-letter-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c6cac7",
+        "#d7dedb",
+        "#b9bcb7",
+        "#d1d7ce",
+        "#090906"
+      ],
+      "contentDescription": "A person's hand holding a wooden dip pen writes on paper covered in cursive script; ink bottles, wax seal stamps, and loose handwritten pages sit on a desk.",
+      "subjectTags": [
+        "handwriting",
+        "dip-pen",
+        "letters",
+        "ink-bottles",
+        "wax-seals",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T11:41:30.740Z",
+      "sourceEtag": "c37fc86b0cacb72dbd65a0a97259800b"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-06T11:41:30.740Z"
+  }
+}

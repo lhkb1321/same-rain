@@ -1,0 +1,16 @@
+{
+  "name": "Same Rain",
+  "short_name": "Same Rain",
+  "description": "写下此刻的一句心事，不用注册：Same Rain 在本机先回你一句说中感受的话，再画一张情绪意象图，并给出几条带来源的相似心事。心事不上传服务器。",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d1a1c",
+  "theme_color": "#0d1a1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

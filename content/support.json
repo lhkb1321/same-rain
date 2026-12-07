@@ -1,0 +1,178 @@
+{
+  "title": "Same Rain 支持：举报通道、删除心事记录与求助电话",
+  "description": "出问题时有具体去处：危险时先找热线，可以写一句心事倾诉，举报不合适的心事条目，删除记录，或写信说明哪里不对。",
+  "h1": "支持与安全：举报通道、删除心事记录与求助电话",
+  "heroText": "先问自己一句：你现在安全吗？如果你此刻有伤害自己的念头，或者身边有人处境危险，请先联系当地的危机求助热线，再回来看这页的其余内容。Same Rain 是一个把心事变成文字回应和意象图的小工具，不是咨询、急救或医疗渠道，它没法接住紧急情况。后面几节写的是出了问题之后每一步该找谁：从哪里求助、如何举报一条不合适的心事条目、怎样删除记录、出错了怎么写反馈，以及这站做不到的事。",
+  "ctas": [
+    {
+      "label": "写一句心事，在这里先试试",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "去留言表单说明情况",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "crisis-first",
+      "title": "此刻很危险，先找热线",
+      "body": "立刻要求助时，找人说话比写东西更管用；热线由受过训练的志愿者或咨询员接听，免费，而且多数支持电话、短信或在线聊天。",
+      "items": [
+        {
+          "title": "中国内地",
+          "body": "正在发生的危险，先打 110 或 120。想找人说话，内地的心理援助热线号码各地不同，以当地卫生健康部门公布的心理援助热线为准；[简单心理的免费热线页](https://www.jiandanxinli.com/hotline)是一个免费热线入口，可以先打开看看它怎么用、什么时候能拨。"
+        },
+        {
+          "title": "美国与加拿大",
+          "body": "美国拨打或短信 988，即可接通 [988 自杀与危机生命线](https://988lifeline.org/)；该服务全年 24 小时可用，通话免费并保密。加拿大同样使用 988 电话与短信。"
+        },
+        {
+          "title": "其他国家和地区",
+          "body": "到 [Find A Helpline](https://findahelpline.com/) 按国家查当地的求助热线，那里列出电话、短信与在线聊天渠道，覆盖 175 个以上国家。"
+        }
+      ],
+      "image": {
+        "src": "/images/night-bus-window.png",
+        "alt": "夜晚一个人坐在公交车窗边的侧影",
+        "credit": "Zeeshaan Shabbir via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-behind-bus-window-15268069/"
+      }
+    },
+    {
+      "id": "before-you-reach-out",
+      "title": "想开口之前，可以写一句",
+      "body": "还没准备好对人开口，又不想让话一直堵在心里，可以先[写一句心事](/)，看一段把感受说得更准的回应，再读三条处境相同的匿名分享。本页写给要找人或有具体问题的人，心事本身留在首页写。",
+      "items": [
+        {
+          "title": "写多长",
+          "body": "一句到两百字都行，写成此刻最想说的一句，不必交代来龙去脉。"
+        },
+        {
+          "title": "会得到什么",
+          "body": "三行情绪回应、一张情绪意象图，以及三条带来源的相似处境，写完就能看到。"
+        },
+        {
+          "title": "写之前的两个选择",
+          "body": "换一个化名，不必写真名；不想留下任何字，就看过不保存。"
+        }
+      ],
+      "image": {
+        "src": "/images/journal-notebook-open.png",
+        "alt": "摊开在床上的空白笔记本与一支笔",
+        "credit": "Anete Lusina via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/empty-agenda-with-pen-on-crumpled-bed-in-house-4792344/"
+      }
+    },
+    {
+      "id": "report-an-entry",
+      "title": "举报一条心事条目",
+      "body": "本站每条心事条目都带来源链接与收录日期，核对来源后仍觉得它暴露隐私、指名道姓或内容不当，就走下面的通道。",
+      "items": [
+        {
+          "title": "按什么核对",
+          "body": "点开那一条下方的来源链接，看原文语境是否与摘录一致，日期是否对得上。"
+        },
+        {
+          "title": "举报时请写清",
+          "body": "那条摘录的原句、收录日期、来源地址，以及你认为它不合适的原因；指明具体内容，核查会快很多。"
+        },
+        {
+          "title": "去哪里发",
+          "body": "发到[留言表单](/contact/)并注明「举报」，我们按隐私政策删除或停用有问题的条目，核实违反规定的会下线。"
+        }
+      ],
+      "image": {
+        "src": "/images/writing-letter-desk.png",
+        "alt": "有人在纸上写信，桌面放着笔与纸张",
+        "credit": "MART PRODUCTION via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/a-person-writing-on-a-paper-7333517/"
+      }
+    },
+    {
+      "id": "delete-your-notes",
+      "title": "删除记录",
+      "body": "心事档案存在你这台设备的浏览器里，从来没有上传到服务器，所以删除由你自己动手——在这里点删除，就是真的删掉，服务器上本来也没有副本。",
+      "items": [
+        {
+          "title": "删一条",
+          "body": "打开[心事档案](/journal/)，在按日期倒序的列表里找到那一条，点它旁边的删除。"
+        },
+        {
+          "title": "清空全部",
+          "body": "在档案页点「全部清空」，整份档案连同情绪意象图一起清除。"
+        },
+        {
+          "title": "删不了怎么办",
+          "body": "浏览器设置里清掉本站的网站数据也能清空档案；如果清空后列表又出现了旧条目，请照下面的方式反馈，并把浏览器名称与版本写进去。"
+        }
+      ]
+    },
+    {
+      "id": "write-to-the-site",
+      "title": "出错了，或者想提一个建议",
+      "body": "用[留言表单](/contact/)写信是联络本站的唯一方式，我们没有公布邮箱和电话；写清一件事，处理起来就快一件。",
+      "items": [
+        {
+          "title": "回应不对",
+          "body": "贴回你写的那句话，并写下你期待的三行回应哪里不对，比如情绪说得太轻。"
+        },
+        {
+          "title": "意象图或相似条目不对",
+          "body": "说明图上的字有没有截断、配色是否读不出强度，或者附上那条相似条目的来源链接。"
+        },
+        {
+          "title": "功能与隐私请求",
+          "body": "想加的功能写清你会怎么用它；隐私问题、存取或更正个人资料、举报侵权，都写在同一个表单里。"
+        }
+      ],
+      "image": {
+        "src": "/images/rain-night-window.png",
+        "alt": "雨夜玻璃窗上的水珠",
+        "credit": "lil artsy via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/shallow-focus-photography-of-water-droplets-1257894/"
+      }
+    },
+    {
+      "id": "what-we-cannot-do",
+      "title": "这站做不到的事",
+      "body": "说清边界，比让你等一个不会来的回复好：下面这些问题，写一样的话过来，也只能得到一句「这站做不到」。",
+      "items": [
+        {
+          "title": "不接紧急情况",
+          "body": "这站没有人值守，也没有来电和急救能力；有危险时请直接联系本地急救或上面的热线。"
+        },
+        {
+          "title": "不做诊断，不开药",
+          "body": "这里不给诊断、处方或治疗建议，也不评价任何药物与医生；症状你向医院或执业医师确认。"
+        },
+        {
+          "title": "不追踪别人，也不代写",
+          "body": "不支持按关键词搜寻某个人的心事，也不代替对方接住你；你写的回应只给你自己看。"
+        },
+        {
+          "title": "不收钱，也没有任何付费入口",
+          "body": "这站现在全部免费，没有任何价格、购买按钮或扣款；收到的「收费树洞服务」链接与我们无关。"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Same Rain 支持与安全",
+    "url": "https://site.example/support/",
+    "inLanguage": "zh-Hans",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Same Rain",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Same Rain"
+    }
+  }
+}

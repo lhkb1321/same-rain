@@ -1,0 +1,17 @@
+{
+  "available": [
+    "/images/desk-lamp-notebook.png",
+    "/images/journal-notebook-open.png",
+    "/images/night-bus-window.png",
+    "/images/rain-night-window.png",
+    "/images/rainy-city-street.png",
+    "/images/vision-manifest.json",
+    "/images/writing-letter-desk.png",
+    "/images/entities/contact-wrong-result.svg",
+    "/images/entities/contact-report-entry.svg",
+    "/images/entities/contact-privacy.svg",
+    "/images/entities/contact-rights.svg",
+    "/images/entities/contact-feature.svg"
+  ],
+  "missing": []
+}
