@@ -1,6 +1,6 @@
 {
   "title": "Same Rain pricing: free today, no paid plan on sale",
-  "description": "Matching a note on Same Rain is free today: no account, no limit on how many you write. The paid plan is not on sale, so this page shows no price and no buy button.",
+  "description": "Matching a note on Same Rain is free today: no account, no charge for the notes you write while it is free. The paid plan is not on sale, so this page shows no price and no buy button.",
   "h1": "Pricing: everything is free today, and no paid plan is on sale",
   "heroText": "Same Rain charges nothing today: writing a note, reading the reply, getting the feeling picture and seeing the sourced similar notes all cost nothing and need no account. This page shows no price and no buy button because the paid plan is not on sale yet. It answers three things: what works today, what may come later, and the rules for a minor buying anything.",
   "ctas": [
@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "Free (available now)",
-          "body": "Write one note of 1–200 characters and get a three-line reply, one feeling picture and up to three sourced similar notes. It all runs on your device, with no account and no limit on how many you write."
+          "body": "Write one note of 1–200 characters and get a three-line reply, one feeling picture and up to three sourced similar notes. It all runs on your device, with no account and no charge for the notes you write while it is free."
         },
         {
           "title": "Deeper version (not on sale)",
@@ -69,7 +69,7 @@
           {
             "cells": [
               "How many you can write a day",
-              "No limit; free use is not counted",
+              "No charge while it is free; free use is not counted",
               "Will be metered per account per period; the allowance is published when it goes on sale"
             ],
             "status": "unconfirmed"
@@ -95,7 +95,7 @@
   "faq": [
     {
       "question": "Does Same Rain cost anything today?",
-      "answer": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no limit on how many you write. The page shows no price and has no buy or upgrade button you can press."
+      "answer": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no charge for the notes you write while it is free. The page shows no price and has no buy or upgrade button you can press."
     },
     {
       "question": "When can I buy the deeper version?",
@@ -121,7 +121,7 @@
         "@type": "WebPage",
         "@id": "https://site.example/pricing/",
         "name": "Same Rain pricing: everything is free today, no paid plan is on sale",
-        "description": "Matching a note on Same Rain is free today: no account, no limit on how many you write. The paid plan is not on sale, so this page shows no price and no buy button.",
+        "description": "Matching a note on Same Rain is free today: no account, no charge for the notes you write while it is free. The paid plan is not on sale, so this page shows no price and no buy button.",
         "inLanguage": "en",
         "isPartOf": {
           "@id": "https://site.example/#website"
@@ -136,7 +136,7 @@
             "name": "Does Same Rain cost anything today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no limit. The page shows no price and has no buy or upgrade button you can press."
+              "text": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no charge while it is free. The page shows no price and has no buy or upgrade button you can press."
             }
           },
           {

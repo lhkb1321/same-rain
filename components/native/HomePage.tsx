@@ -144,7 +144,9 @@ export function HomePage({ content, config }: NativePageProps) {
                 {toolSection.title}
               </h2>
             ) : null}
-            <HeartnoteTool t={t.tool} />
+            <div data-capability="heartnote-response" data-operation="tool-spec">
+              <HeartnoteTool t={t.tool} />
+            </div>
           </div>
         </section>
 
