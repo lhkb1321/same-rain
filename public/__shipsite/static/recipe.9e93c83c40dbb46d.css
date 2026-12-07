@@ -358,6 +358,7 @@ input[type="range"].field:focus-visible{outline:3px solid var(--accent);outline-
 .response-line dd.today{color:var(--accent)}
 .matches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
 .matches h3,.matches-count,.matches>p{grid-column:1/-1;margin:0}
+.err:empty{display:none}
 .matches h3{font-size:16px;font-family:var(--font-text);font-weight:600;color:var(--muted)}
 .match{
   background:var(--surface-2);border-radius:var(--radius-control);padding:14px 16px;
@@ -441,6 +442,7 @@ input[type="range"].field:focus-visible{outline:3px solid var(--accent);outline-
 .stage[data-state="result"] .tool-actions{margin-top:0}
 .stage[data-state="result"] .tool-actions .btn-primary{flex:1 1 100%}
 .stage[data-state="result"] .result{grid-column:2;margin-top:0;align-content:start}
+.stage[data-state="result"] .result+.matches{grid-column:2;margin-top:0}
 .stage[data-state="result"] .response-line{grid-template-columns:auto minmax(0,1fr);gap:2px 12px}
 .stage[data-state="result"] .response-line dd{font-size:clamp(17px,1.5vw,20px)}
 .stage[data-state="result"] .matches{grid-template-columns:minmax(0,1fr);gap:8px}

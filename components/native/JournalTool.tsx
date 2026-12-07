@@ -44,7 +44,7 @@ export function JournalTool({ t }: { t: UiStrings["journal"] }) {
   };
 
   return (
-    <div className="toolcard journal-tool">
+    <div className="toolcard journal-tool" data-capability="heartnote-journal" data-operation="tool-spec">
       <div className="tool-actions journal-actions">
         <a className="btn btn-primary" href="/#heartnote">
           {t.writeNow}
@@ -53,7 +53,17 @@ export function JournalTool({ t }: { t: UiStrings["journal"] }) {
           <button type="button" className="btn btn-outline" data-journal-clear onClick={clear}>
             {t.clear}
           </button>
-        ) : null}
+        ) : (
+          <button
+            type="button"
+            className="btn btn-outline"
+            data-journal-clear
+            aria-disabled="true"
+            onClick={clear}
+          >
+            {t.clear}
+          </button>
+        )}
       </div>
 
       <p className="tool-status" data-journal-status role="status" aria-live="polite">

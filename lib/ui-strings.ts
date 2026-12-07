@@ -27,6 +27,7 @@ export type ToolStrings = {
   matchesTitle: string;
   matchesOne: string;
   matchesNone: string;
+  matchesPending: string;
   matchSource: string;
   matchWork: string;
   downloadCard: string;
@@ -95,6 +96,7 @@ export type UiStrings = {
   checkDate: string;
   homeClosingTitle: string;
   homeClosingLede: string;
+  otherLanguagesLabel: string;
   journalClosingTitle: string;
   journalClosingLede: string;
 };
@@ -144,6 +146,7 @@ const zh: UiStrings = {
     matchesTitle: "相似的处境",
     matchesOne: "条来自心事库",
     matchesNone: "心事库里暂时没有足够接近的一条。你这句话本身仍然站得住。",
+    matchesPending: "写下这一句之后，会在这里出现三条约在同样处境里的心声，每条都带出处。",
     matchSource: "收录于",
     matchWork: "读原文",
     downloadCard: "下载这张图（PNG）",
@@ -207,6 +210,7 @@ const zh: UiStrings = {
   checkDate: "核查日期",
   homeClosingTitle: "下一句，写在这里",
   homeClosingLede: "你读完的这一刻，心里也许正好有一句。回到上面的框，写下来就行。",
+  otherLanguagesLabel: "其他语言：",
   journalClosingTitle: "写一句，档案就多一条",
   journalClosingLede: "档案里的每一条，都是先在文本框里写下的那一句。",
 };
@@ -239,6 +243,7 @@ const en: UiStrings = {
     matchesTitle: "Similar situations",
     matchesOne: "voices from the library",
     matchesNone: "Nothing close in the library yet. Your line still stands on its own.",
+    matchesPending: "Once you write a line, three voices that sit in the same place will appear here, each with its source.",
     matchSource: "recorded",
     matchWork: "Read the original",
     downloadCard: "Download the picture (PNG)",
@@ -302,6 +307,7 @@ const en: UiStrings = {
   checkDate: "Checked",
   homeClosingTitle: "Write the next line here",
   homeClosingLede: "Something you read above may have matched a line you have not put down yet. Go back to the box and write it.",
+  otherLanguagesLabel: "Read this in",
   journalClosingTitle: "Write one line and the file grows by one",
   journalClosingLede: "Every entry here began as a sentence typed into the box on the home page.",
 };
@@ -334,6 +340,7 @@ const ja: UiStrings = {
     matchesTitle: "似た状況",
     matchesOne: "件の記録",
     matchesNone: "いまは近い記録が見つかりませんでした。この一文はそれだけで十分に残ります。",
+    matchesPending: "一文を書くと、同じ場所にいる三つの声がここに出ます。どれも出典つきです。",
     matchSource: "収録",
     matchWork: "原文を読む",
     downloadCard: "この画像を保存（PNG）",
@@ -397,6 +404,7 @@ const ja: UiStrings = {
   checkDate: "確認日",
   homeClosingTitle: "次の一行はここに",
   homeClosingLede: "読み終えた今、言えていない一行があるかもしれません。上の枠に戻って書いてください。",
+  otherLanguagesLabel: "他の言語で読む：",
   journalClosingTitle: "一行書けば、記録が一つ増える",
   journalClosingLede: "ここにある記録は、どれも入力欄に書いた一行から始まっています。",
 };
@@ -429,6 +437,7 @@ const ko: UiStrings = {
     matchesTitle: "비슷한 처지",
     matchesOne: "개의 기록",
     matchesNone: "지금은 가까운 기록이 없습니다. 이 문장만으로도 충분히 남습니다.",
+    matchesPending: "한 문장을 쓰면 같은 자리에 있는 세 목소리가 여기에 나옵니다. 모두 출처가 붙습니다.",
     matchSource: "수록",
     matchWork: "원문 읽기",
     downloadCard: "이 그림 내려받기 (PNG)",
@@ -492,6 +501,7 @@ const ko: UiStrings = {
   checkDate: "확인일",
   homeClosingTitle: "다음 문장은 여기에",
   homeClosingLede: "읽고 나니 아직 꺼내지 못한 한 문장이 떠오를 수 있습니다. 위의 입력란으로 돌아가 적어 보세요.",
+  otherLanguagesLabel: "다른 언어로 읽기:",
   journalClosingTitle: "한 줄 쓰면 기록이 하나 늘어납니다",
   journalClosingLede: "이 기록의 모든 항목은 입력란에 적은 한 줄에서 시작했습니다.",
 };
@@ -503,6 +513,29 @@ export function uiStringsFor(language?: string | null): UiStrings {
   if (!language) return en;
   const key = language.split("-")[0].toLowerCase();
   return table[key] ?? en;
+}
+
+/** The four languages the site reads a note in, named in their own language. */
+const LANGUAGE_NAMES: Record<string, { lang: string; label: string }> = {
+  en: { lang: "en", label: "English" },
+  zh: { lang: "zh", label: "中文" },
+  ja: { lang: "ja", label: "日本語" },
+  ko: { lang: "ko", label: "한국어" },
+};
+
+/**
+ * The other languages the same note can be read in, so a visitor in the US,
+ * Japan or Korea sees that the site is not English-only: each one is the same
+ * page with the note box ready in that language (`/?note-lang=<lang>`), and the
+ * reply, the feeling picture and the similar notes all come back in it.
+ */
+export function languagesFor(
+  language?: string | null,
+): { lang: string; label: string; href: string }[] {
+  const current = (language ?? "en").split("-")[0].toLowerCase();
+  return Object.values(LANGUAGE_NAMES)
+    .filter((entry) => entry.lang !== current)
+    .map((entry) => ({ ...entry, href: `/?note-lang=${entry.lang}` }));
 }
 
 export const uiStrings = en;

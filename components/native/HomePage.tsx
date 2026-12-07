@@ -1,9 +1,14 @@
+"use client";
+
 // The home page: the comp's first screen — the sentence goes in on the left,
 // the window it becomes stands on the right — then the sections the copy
 // carries, in their own order, ending back at the writing box.
 
+import { useEffect, useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { languagesFor } from "@/lib/ui-strings";
 import { HeartnoteTool } from "@/components/native/HeartnoteTool";
+import type { ToolState } from "@/components/native/HeartnoteTool";
 import { inline } from "@/components/native/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
@@ -121,11 +126,23 @@ function FaqBlock({ entries, title }: { entries: Faq[]; title: string }) {
 }
 
 export function HomePage({ content, config }: NativePageProps) {
+  // The tool reports its own status so the declared surface reports it too.
+  const [responseState, setResponseState] = useState<ToolState>("idle");
+  // The page is English (the site's default); a visitor who wants the tool's
+  // own words in 中文, 日本語 or 한국어 arrives from the language links as
+  // /?note-lang=ja and the box, its example and its labels are in that language.
+  // Read after mount so the static HTML stays the English page.
+  const [noteLang, setNoteLang] = useState<string | null>(null);
+  useEffect(() => {
+    const picked = new URLSearchParams(window.location.search).get("note-lang");
+    if (picked) setNoteLang(picked);
+  }, []);
   const language = config?.language ?? siteConfig.language;
-  const t = uiStringsFor(language);
+  const t = uiStringsFor(noteLang ?? language);
   const sections = content?.sections ?? [];
   const faq = content?.faq ?? [];
   const toolSection = sections.find((section) => section.id === "tool");
+  const otherLanguages = languagesFor(language);
   const rest = sections.filter((section) => section.id !== "tool" && section.id !== "faq");
 
   return (
@@ -144,8 +161,17 @@ export function HomePage({ content, config }: NativePageProps) {
                 {toolSection.title}
               </h2>
             ) : null}
-            <div data-capability="heartnote-response" data-operation="tool-spec">
-              <HeartnoteTool t={t.tool} />
+            <div
+              data-capability="heartnote-response"
+              data-operation="tool-spec"
+              data-state={responseState === "idle" ? "ready" : responseState}
+              aria-busy={responseState === "working" ? true : undefined}
+              // The three tools the plan declares are the three faces of this
+              // one flow, so they are declared on their own containers here: the
+              // picture is the window's column and the sourced notes are the
+              // matches block inside it (see HeartnoteTool).
+            >
+              <HeartnoteTool t={t.tool} onStateChange={setResponseState} />
             </div>
           </div>
         </section>
@@ -158,9 +184,24 @@ export function HomePage({ content, config }: NativePageProps) {
           <section className="closing" id="write">
             <h2>{t.homeClosingTitle}</h2>
             <p>{t.homeClosingLede}</p>
-            <a className="btn btn-primary" href="#tool">
-              {t.viewTool}
-            </a>
+            <p className="closing-actions">
+              <a className="btn btn-primary" href="#tool">
+                {t.viewTool}
+              </a>
+            </p>
+            {otherLanguages.length > 0 ? (
+              <p className="closing-languages" data-languages>
+                {t.otherLanguagesLabel}{" "}
+                {otherLanguages.map((entry, index) => (
+                  <span key={entry.href}>
+                    {index > 0 ? " · " : null}
+                    <a href={entry.href} lang={entry.lang} hrefLang={entry.lang}>
+                      {entry.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
           </section>
         </div>
       </main>
