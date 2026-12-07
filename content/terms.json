@@ -1,110 +1,70 @@
 {
-  "title": "Same Rain 使用条款与非医疗声明",
-  "description": "Same Rain 是一个写下心事、得到回应与相似处境对照的小工具，不做诊断与治疗。条款写清它是什么、你不该拿它做什么，以及你和本站各自的责任。",
-  "h1": "使用条款与非医疗声明",
-  "heroText": "这份条款说明 Same Rain 是什么、不是什么，以及你使用它时同意遵守的几条规则。一句话概括：它是一个让人把心事说出来、再看见相似处境的小工具，不是医疗服务，也不是治疗或诊断工具。",
+  "key": "terms",
+  "title": "Same Rain terms of use and non-medical notice",
+  "description": "Same Rain is a small tool for writing one line and getting a reply and a few similar situations to compare with. It does not diagnose or treat anything. These terms say what it is, what not to use it for, and who is responsible for what.",
+  "h1": "Terms of use and non-medical notice",
+  "heroText": "These terms say what Same Rain is, what you may do with it, and where its limits are. The first thing to know is that it is not medical care.",
+  "eyebrow": "Terms",
   "ctas": [
     {
-      "label": "看支持与安全",
-      "href": "/support/",
-      "primary": true
+      "label": "Write one line",
+      "href": "/",
+      "intent": "primary",
+      "kind": "action"
     }
   ],
   "sections": [
     {
       "id": "not-medical",
-      "title": "非医疗声明",
-      "body": "Same Rain 不是心理咨询，也不是治疗。它给出的回应由程序根据你写的句子生成，没有人类咨询师的判断参与，不构成诊断、治疗方案或专业建议。它的作用是陪你把这句话说完，再给你一个今天能做的小动作，不能替代你与医生或咨询师的决定。如果你正在接受治疗，请把这一页的内容告诉你的医生，由他判断是否适合。"
+      "title": "Not medical advice, not a crisis service",
+      "body": "Same Rain is not a doctor, a therapist, a clinic or a crisis line. The reply you get is a reading of the words you typed, written to put your own feeling into a clearer sentence; the picture is an image drawn from the same words. Neither is a diagnosis, a treatment, or a substitute for a person who is trained to help. If you are thinking about harming yourself, or you are in danger right now, contact your local emergency number or one of the crisis lines listed on the support page. Do not wait for this site.",
+      "items": [
+        "No diagnosis, no treatment, no clinical judgement of any kind",
+        "If you are in danger, call your local emergency number first",
+        "The support page lists crisis lines by country"
+      ]
     },
     {
       "id": "what-you-agree",
-      "title": "使用时你需要知道的事",
-      "body": "用之前请先看这四条，它们描述的是工具本身的边界。",
+      "title": "What you agree to when you use it",
+      "body": "You may use Same Rain for your own writing, as often as you like, and nothing you type is sent to us: the reading, the reply and the picture are worked out in your browser. Because the site keeps nothing, you are the one who holds your writing; the journal page lets you delete a single entry or everything at once. Please do not use the site to write about other people in a way that could harm them, to impersonate someone, or to build a product that presents its output as human advice. If you write about someone else, leave out their name and anything that would identify them.",
       "items": [
-        {
-          "title": "回应是程序生成的",
-          "body": "三行回应、情绪意象图与相似条目都由程序按规则生成，可能不够准确，也可能误读你的话。可以把它当成一个参考，不必当作对你处境的结论。"
-        },
-        {
-          "title": "本机那本档案",
-          "body": "记录只在这台设备上，换设备、清缓存或全部清空之后就找不回来，本站没有备份可以恢复。"
-        },
-        {
-          "title": "相似条目是别人写的话",
-          "body": "心事库里的每一条都带来源链接与收录日期，它们是公开页面上的他人文字，不代表本站的看法，也不是给谁的建议。"
-        },
-        {
-          "title": "未满 18 周岁",
-          "body": "未成年人使用前请让家长或监护人知情。深度版将来开售时，任何购买都要先通过年龄确认，需要监护人同意的场景要先取得同意，未通过就不进入结账。"
-        }
+        "Free to use, no account, no limit on how many lines you write",
+        "Your writing stays in your browser and you can delete it there",
+        "No names or identifying details about other people"
       ]
     },
     {
       "id": "limits-and-changes",
-      "title": "本站的责任与条款变更",
-      "body": "本站是一个个人独立运营的小工具，不是心理咨询机构、医院或任何品牌的合作方。我们会合理维护文字与图片，并按[隐私政策](/privacy/)处理页面的必要记录，但不保证结果一定符合你对某一句话的期待。将来方案开售时，价格、额度与退款规则会在[收费说明页](/pricing/)公布后才生效，已经发生的使用按当时公布的条款处理。找不到出路时，请去[支持与安全](/support/)页面看求助途径，或通过[联系我们](/contact/)页面的留言表单说明问题。"
+      "title": "Limits, changes and responsibility",
+      "body": "The site is provided as it is. The reply can be wrong about you, the picture can miss, and the similar situations are picked from a small library of published writing, so they may not be close to your situation at all — they are things to compare with, not advice. We may change or stop the site, and we may change these terms; when we do, the date at the top of this page changes, and you can read the current wording here at any time. To the extent the law allows, we are not liable for decisions you take after reading a reply or a picture. If a part of these terms is found to be unenforceable, the rest still stands.",
+      "items": [
+        "The reply and the picture can be wrong; you decide what to do with them",
+        "The similar situations are for comparison, not advice",
+        "A change to these terms shows as a new date on this page"
+      ]
     }
   ],
   "faq": [
     {
-      "question": "Same Rain 能代替心理咨询吗？",
-      "answer": "不能。它没有持证咨询师、不做评估、也不制定治疗方案；回应是程序根据句子生成的。需要专业帮助时，请联系医生、咨询师或当地心理援助热线，这一页不是它们的替代。"
+      "question": "Is the reply from a person?",
+      "answer": "No. The reply, the emotion word and the picture are computed in your browser from the words you typed, by a fixed method that picks sentences and themes out of what you wrote. No one reads your line."
     },
     {
-      "question": "如果我写得含糊或写错，结果会怎样？",
-      "answer": "回应可能读偏，相似条目也可能不够贴。你可以重写一句更具体的再试一次，或把当时写的内容和预期的结果发到联系页面，我们据此修正文字与规则。"
+      "question": "Can I use the picture anywhere I like?",
+      "answer": "The picture is drawn from your own words, so you may keep it, print it or post it. Please do not present it as a medical or therapeutic assessment."
     },
     {
-      "question": "为什么会收到相似条目？",
-      "answer": "为了让你看见别人写过同样的处境。本站把你的句子与已经收录的心事做比对，找出说得最接近的那条，连同来源和日期一起给你，由你自己判断它是否说中了你的处境。"
+      "question": "What happens to what I write?",
+      "answer": "Nothing leaves your device: the words, the reply and the picture stay in this browser until you delete them, and the privacy page sets out exactly what that means."
     }
   ],
+  "lastCheckedAt": "2026-12-07",
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/terms/",
-        "name": "Same Rain 使用条款与非医疗声明",
-        "description": "Same Rain 是一个写下心事、得到回应与相似处境对照的小工具，不做诊断与治疗。条款写清它的边界与你和本站各自的责任。",
-        "inLanguage": "zh-Hans",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/terms/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Same Rain 能代替心理咨询吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不能。它没有持证咨询师、不做评估、也不制定治疗方案；回应是程序根据句子生成的。需要专业帮助时，请联系医生、咨询师或当地心理援助热线，这一页不是它们的替代。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "如果我写得含糊或写错，结果会怎样？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "回应可能读偏，相似条目也可能不够贴。你可以重写一句更具体的再试一次，或把当时写的内容和预期的结果发到联系页面，我们据此修正文字与规则。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "为什么会收到相似条目？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "为了让你看见别人写过同样的处境。本站把你的句子与已经收录的心事做比对，找出说得最接近的那条，连同来源和日期一起给你，由你自己判断它是否说中了你的处境。"
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Same Rain terms of use and non-medical notice",
+    "inLanguage": "en",
+    "description": "What Same Rain is and is not, what you agree to, and where its limits are."
   }
 }

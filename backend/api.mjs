@@ -156,7 +156,7 @@ export async function handleApi(request, env) {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (!path.startsWith("/api")) return null;
 
-  if (path === "/api/_site/contact") {
+  if (path === "/api/_site/contact" || path === "/api/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return handleContact(request, env);
   }

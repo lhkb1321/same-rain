@@ -1,164 +1,66 @@
 {
-  "title": "Same Rain 隐私政策：心事不上传，数据只在你设备上",
-  "description": "你写的心事、回应、情绪意象图与心事档案都在你自己的浏览器里处理，本站服务器不保存。这条政策逐项写清哪些数据留在本地、哪些会离开设备。",
-  "h1": "隐私政策：心事不上传，数据只在你设备上",
-  "heroText": "Same Rain 处理心事的方式由它的结构决定：句子在浏览器里读、回应在浏览器里写、图在画布上画，三样都不经过本站服务器。这份政策逐项列出哪些数据留在这台设备上、哪些会离开它，以及你怎样删掉它们。本站不收集账号信息，因为你不用注册就能使用。",
+  "key": "privacy",
+  "title": "Same Rain privacy: what you write is never uploaded",
+  "description": "What Same Rain does with what you write: the reading, the reply and the picture are worked out in your browser; nothing is sent and nothing is stored on a server. What stays on your device, what the server does see, how to delete it.",
+  "h1": "Privacy: your writing is not uploaded",
+  "heroText": "Everything you type in the box is read and answered inside your browser. Your sentences are not uploaded, not stored on a server and not used to train a model. The journal of what you wrote is kept only in this browser, and you can delete it at any time.",
+  "eyebrow": "Privacy",
   "ctas": [
     {
-      "label": "看支持与安全",
-      "href": "/support/",
-      "primary": true
-    },
-    {
-      "label": "免费写一句心事",
+      "label": "Write one line",
       "href": "/",
-      "primary": false
+      "intent": "primary",
+      "kind": "action"
     }
   ],
   "sections": [
     {
       "id": "stays-on-device",
-      "title": "哪些数据只留在你的设备上",
-      "body": "以下几样写进浏览器的本地存储，本站读不到，也没有服务器副本。",
+      "title": "What stays on your device",
+      "body": "These never leave the browser you are using: the sentences you write, the replies Same Rain writes back, the pictures drawn from them, and the entries in your journal. There is no account and no sign-in, so there is nothing to attach them to on our side.",
       "items": [
-        {
-          "title": "你写下的句子与收到的回应",
-          "body": "原句和三行回应的文字只存在本机，用来填满心事档案。"
-        },
-        {
-          "title": "情绪意象图",
-          "body": "1080×1350 的抽象图在本机画布上绘制，下载下来的 PNG 也在你自己手里。"
-        },
-        {
-          "title": "相似条目与写入时间",
-          "body": "为你找出的那条记录，连同它的来源链接和写入时间，一起留在本机。"
-        },
-        {
-          "title": "不用注册",
-          "body": "本站没有账号系统，所以没有用户名、密码或手机号可以存。"
-        }
+        "The sentences you write in the box",
+        "The reply and the picture made from them",
+        "The entries in your journal, kept in this browser only"
       ]
     },
     {
       "id": "leaves-device",
-      "title": "哪些数据会离开设备",
-      "body": "有两类请求会离开浏览器，它们都不是你写的那句话。",
+      "title": "What the server does see",
+      "body": "The page itself is delivered from our server, the way any web page is, so the server sees the ordinary things a request carries: the address you loaded, your IP address, your browser's user agent and the time. We do not add an analytics script that follows you across sites, and we do not write your sentences into a log.",
       "items": [
-        {
-          "title": "打开页面的请求",
-          "body": "和任何网站一样，浏览器会告诉服务器你打开了一个页面，服务器因此看到 IP 地址和浏览器版本，用来把页面送回来并防滥用。"
-        },
-        {
-          "title": "心事库条目的来源链接",
-          "body": "相似条目里的来源链接指向收录这条心事的公开页面。点开它，就相当于访问那个网站，对方会按自己的规则记录这次访问。"
-        },
-        {
-          "title": "留言表单",
-          "body": "在[联系我们](/contact/)页面提交的留言会送到站内服务器，用来处理你提出的问题；表单里不必写你的心事，写了就说明原因，并只写能派上用场的那一句。"
-        }
+        "The page request: address, IP address, user agent, time",
+        "We keep no copy of your writing and no profile of you",
+        "No advertising or cross-site tracking script on the page"
       ]
     },
     {
       "id": "delete-control",
-      "title": "你怎样删除自己的数据",
-      "body": "删除权在你自己手里，不用等谁批准。",
-      "items": [
-        {
-          "title": "在心事档案里删",
-          "body": "单条删除只移走那一轮，全部清空把句子、回应和图片一起移除。"
-        },
-        {
-          "title": "清掉浏览器数据",
-          "body": "清除本站的浏览数据，效果和全部清空一样；清完之后无法恢复。"
-        },
-        {
-          "title": "删除留言或提问",
-          "body": "想让我们删掉你通过表单发来的留言，请在[联系我们](/contact/)页面再写一次说明，我们核对后删除。"
-        },
-        {
-          "title": "未成年人",
-          "body": "未满 18 周岁的读者建议在家长或监护人知情下使用。深度版将来开售时，任何购买前都要先做年龄确认，未通过就不进入结账。"
-        }
-      ]
+      "title": "Deleting what you wrote",
+      "body": "The journal lives in this browser's local storage, so you are the one who holds it. Delete a single entry or the whole journal on the journal page; clearing this site's data in your browser's settings does the same. Once it is gone from the browser, it is gone from everywhere, because it was never anywhere else."
+    },
+    {
+      "id": "your-files",
+      "title": "Your files",
+      "body": "Processing that runs on your device does not upload any file. The site records only an anonymous summary of each run (such as its length, its format and whether it succeeded), never the content of a file or its name."
     },
     {
       "id": "who-runs",
-      "title": "谁在运营这个站",
-      "body": "Same Rain 是一个由个人独立运营的中文网站，不是心理咨询机构、医院或热线服务的下属产品，也没有被任何品牌授权。它只做一句话的情绪陪伴与相似处境对照，不做诊断、治疗或心理评估。想亲手写一句试试，回[首页](/)就好；这条政策有看不清的地方，请通过[联系我们](/contact/)页面上的留言表单说明，我们按同一条政策处理。"
+      "title": "Who runs this site",
+      "body": "Same Rain is an independent English-language site, not a clinic, a hospital or a crisis service. If you need a person to talk to right now, the support page lists crisis lines by country; for anything about this policy, write to us through the contact page.",
+      "items": [
+        "Support and crisis lines: /support/",
+        "Questions about this policy: /contact/"
+      ]
     }
   ],
-  "faq": [
-    {
-      "question": "你们能看到我写的心事吗？",
-      "answer": "看不到。句子、回应和图片都由浏览器在你自己的设备上生成，本站服务器上没有这些内容，也没有能翻出它们的后台。这也是为什么不注册也能用：没有要保存的账户资料。"
-    },
-    {
-      "question": "你会把心事拿去做训练或卖给第三方吗？",
-      "answer": "不会。本站没有拿到你的句子——它在你的设备上，没有发出去——所以没有什么可以拿去训练或转卖。点开来源链接时离开的是你，不是你的心事。"
-    },
-    {
-      "question": "危机时刻我该怎么办？",
-      "answer": "本站不是紧急援助渠道，留言不能当求助用。如果你现在有伤害自己的念头，请立刻联系当地的急救或心理援助热线，或找一个身边信得过的人陪着你；[支持与安全](/support/)页面写了可以怎样求助。"
-    },
-    {
-      "question": "站上有追踪脚本或广告吗？",
-      "answer": "没有广告，也没有用来给你画像的追踪脚本。本站只按普通网站的方式记录页面请求，用来把页面送回来、防滥用，不用来把你写的话和你的身份对上。"
-    }
-  ],
+  "faq": [],
+  "lastCheckedAt": "2026-12-06",
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": "https://site.example/privacy/",
-        "name": "Same Rain 隐私政策：心事不上传，数据只在你设备上",
-        "description": "你写的心事、回应、情绪意象图与心事档案都在你自己的浏览器里处理，本站服务器不保存。",
-        "inLanguage": "zh-Hans",
-        "isPartOf": {
-          "@id": "https://site.example/#website"
-        },
-        "publisher": {
-          "@id": "https://site.example/#organization"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://site.example/privacy/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "你们能看到我写的心事吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "看不到。句子、回应和图片都由浏览器在你自己的设备上生成，本站服务器上没有这些内容，也没有能翻出它们的后台。这也是为什么不注册也能用：没有要保存的账户资料。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "你会把心事拿去做训练或卖给第三方吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "不会。本站没有拿到你的句子，它在你的设备上，没有发出去，所以没有什么可以拿去训练或转卖。点开来源链接时离开的是你，不是你的心事。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "危机时刻我该怎么办？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "本站不是紧急援助渠道，留言不能当求助用。如果你现在有伤害自己的念头，请立刻联系当地的急救或心理援助热线，或找一个身边信得过的人陪着你；支持与安全页面写了可以怎样求助。"
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "站上有追踪脚本或广告吗？",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "没有广告，也没有用来给你画像的追踪脚本。本站只按普通网站的方式记录页面请求，用来把页面送回来、防滥用，不用来把你写的话和你的身份对上。"
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Same Rain privacy policy",
+    "inLanguage": "en",
+    "description": "Your writing is not uploaded; the reading and the picture run in your browser and the journal stays on your device."
   }
 }

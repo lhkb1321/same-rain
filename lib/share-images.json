@@ -1,1 +1,8 @@
-{}
+{
+  "/images/rain-night-window.png": {
+    "src": "/images/derived/share/rain-night-window.25c99d02.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "25c99d02e9c30e32559842fee6c35d8e37020b050f423dff6a39e98b660fc1d5"
+  }
+}

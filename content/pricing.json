@@ -1,11 +1,11 @@
 {
-  "title": "Same Rain 收费说明：现在全部免费，付费方案尚未开放",
-  "description": "Same Rain 的心事匹配现在全部免费，不用注册、没有次数限制。付费方案尚未开售，页面上没有价格，也没有购买按钮。",
-  "h1": "收费说明：现在全部免费，付费方案尚未开放",
-  "heroText": "Same Rain 现在不收任何费用：写下心事、读到回应、生成情绪意象图、看到带来源的相似条目，都不花钱，也不用注册。页面里没有价格，也没有购买按钮，因为付费方案还没有开售。这一页只说三件事：今天能做什么、将来会有什么，以及未成年人购买时的规则。",
+  "title": "Same Rain pricing: free today, no paid plan on sale",
+  "description": "Matching a note on Same Rain is free today: no account, no limit on how many you write. The paid plan is not on sale, so this page shows no price and no buy button.",
+  "h1": "Pricing: everything is free today, and no paid plan is on sale",
+  "heroText": "Same Rain charges nothing today: writing a note, reading the reply, getting the feeling picture and seeing the sourced similar notes all cost nothing and need no account. This page shows no price and no buy button because the paid plan is not on sale yet. It answers three things: what works today, what may come later, and the rules for a minor buying anything.",
   "ctas": [
     {
-      "label": "免费写一句心事",
+      "label": "Write a note for free",
       "href": "/",
       "primary": true
     }
@@ -13,72 +13,72 @@
   "sections": [
     {
       "id": "plans",
-      "title": "现在能做什么，以后可能有什么",
-      "body": "下面三张卡片是同一件事的三个层次：今天就能完整使用的免费部分，以及两个目前尚未开售的方案骨架。",
+      "title": "What works today, and what may come later",
+      "body": "The three cards below are three levels of one thing: the free part you can use in full today, and the outline of two plans that are not on sale.",
       "items": [
         {
-          "title": "免费（现在可用）",
-          "body": "写一句 1–200 字的心事，得到三行回应、一张情绪意象图和最多 3 条带来源的相似条目。在本机完成，不用注册，没有次数限制。"
+          "title": "Free (available now)",
+          "body": "Write one note of 1–200 characters and get a three-line reply, one feeling picture and up to three sourced similar notes. It all runs on your device, with no account and no limit on how many you write."
         },
         {
-          "title": "深度版（未开售）",
-          "body": "骨架保留：把同一句话交给站内服务器，做一次更长的深回应。现在不能购买，页面上不显示价格，也没有购买按钮。"
+          "title": "Deeper version (not on sale)",
+          "body": "The outline is kept: send the same sentence to a server for a longer, deeper reply. It cannot be bought now, so the page shows no price and no buy button."
         },
         {
-          "title": "给未成年人设的规则（将来生效）",
-          "body": "深度版若开售，未成年账户设单次消费上限与单日累计消费上限；每次购买前先做年龄确认，需要监护人同意的场景先取得同意，没通过就进不了结账；超额时按上限拦住并写明原因。"
+          "title": "Rules for minors (when it takes effect)",
+          "body": "If the deeper version goes on sale, a minor's account gets a per-purchase cap and a daily cap; every purchase starts with an age check, guardian consent is collected where it is needed, and a purchase that fails that step never reaches checkout; going over a cap stops the purchase and says why."
         }
       ]
     },
     {
       "id": "comparison",
-      "title": "免费部分与未开售方案的差别",
-      "body": "这张表说明的是将来开售时两个方案的分界，不是今天可以支付的价格。",
+      "title": "How the free part and the unsold plan differ",
+      "body": "This table describes the line between the two plans when a paid one goes on sale; it is not a price you can pay today.",
       "table": {
-        "caption": "Same Rain 方案对比（付费列尚未开售）",
+        "caption": "Same Rain plans compared (the paid column is not on sale)",
         "columns": [
-          "对比项",
-          "免费的部分",
-          "深度版（未开售）"
+          "What you compare",
+          "The free part",
+          "Deeper version (not on sale)"
         ],
         "rows": [
           {
             "cells": [
-              "现在能否使用",
-              "可以，首屏即可使用",
-              "不能，尚未开售"
+              "Can you use it now",
+              "Yes, on the first screen",
+              "No, not on sale"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "是否收费",
-              "$0，不收钱",
-              "尚未定价，不显示价格"
+              "Does it cost anything",
+              "$0, no charge",
+              "Not priced, no price shown"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "需要注册吗",
-              "不需要",
-              "将来需要，用于账户与年龄确认"
+              "Do you need an account",
+              "No",
+              "It will need one, for the account and the age check"
             ],
             "status": "working"
           },
           {
             "cells": [
-              "每天能做几次",
-              "不限次数，免费使用不计数",
-              "将来按账户按周期计量，具体额度开售时公布"
+              "How many you can write a day",
+              "No limit; free use is not counted",
+              "Will be metered per account per period; the allowance is published when it goes on sale"
             ],
             "status": "unconfirmed"
           },
           {
             "cells": [
-              "能否退款",
-              "不涉及付费",
-              "退款规则以开售时公布的条款为准"
+              "Refunds",
+              "No payment is involved",
+              "The refund rules will be those published when it goes on sale"
             ],
             "status": "unconfirmed"
           }
@@ -88,30 +88,30 @@
     },
     {
       "id": "faq",
-      "title": "收费说明的常见问题",
-      "body": "这几条问的是「今天要不要付钱」和「以后怎么付」：付费方案现在没有开售，页面上也没有任何需要输入卡号的地方，价格与额度只在开售时公布；其余关于使用的问题，写在首页的说明里。"
+      "title": "Questions about the pricing",
+      "body": "These answers are about whether you pay today and how you would pay later: nothing is on sale, the page has no place to type a card number, and prices and allowances are published only when a paid plan opens. Questions about using the tool are answered on the home page."
     }
   ],
   "faq": [
     {
-      "question": "现在用 Same Rain 需要付费吗？",
-      "answer": "不需要。写下心事、得到回应与情绪意象图、看到带来源的相似条目，现在全部免费，不用注册，也没有次数限制。页面不显示价格，也没有可以点击的购买或升级按钮。"
+      "question": "Does Same Rain cost anything today?",
+      "answer": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no limit on how many you write. The page shows no price and has no buy or upgrade button you can press."
     },
     {
-      "question": "深度版什么时候可以买？",
-      "answer": "目前没有开售日期。它是将来可能提供的付费方案，现在只是页面上的结构说明，点了也不会进入结账，更不会扣款。开售时会在本页公布价格与额度，不会先扣费再通知。"
+      "question": "When can I buy the deeper version?",
+      "answer": "There is no sale date yet. It is a paid plan that may exist later and is only described on this page for now: nothing here opens a checkout and nothing can be charged. When it does go on sale, the price and allowance will be published on this page first, never charged before you are told."
     },
     {
-      "question": "用免费的部分要注册或登录吗？",
-      "answer": "不用。打开[首页](/)就能写，回应与图片在你的浏览器里生成，不会因为没登录而被拦住。想留下记录时，结果会自动存进本机的心事档案。"
+      "question": "Do I need to sign up to use the free part?",
+      "answer": "No. Open the [home page](/) and write; the reply and the picture are made in your browser, and being signed out never blocks them. When you want a record, the result is saved to the journal on this device by itself."
     },
     {
-      "question": "为什么不直接标价？",
-      "answer": "在开售之前标出的价格，很容易让人以为今天就能付款。对 Same Rain 来说，标明「尚未开售」比摆一个买不到的价格更准确，也避免未成年人看到一个点不开的购买入口。"
+      "question": "Why not just show a price?",
+      "answer": "A price shown before a plan is on sale reads as something you can pay today. For Same Rain, saying \"not on sale yet\" is more accurate than showing a price nobody can pay, and it keeps a minor from meeting a buy button that does not open."
     },
     {
-      "question": "将来未成年人购买会有什么限制？",
-      "answer": "深度版开售时，未成年账户会被设单次消费上限与单日累计消费上限，购买前要做年龄确认，需要监护人同意的场景要先取得同意。任何没通过这一步的入口都不会打开结账，超过上限会被拦住并说明原因。"
+      "question": "What limits will there be for a minor buying it later?",
+      "answer": "When the deeper version goes on sale, a minor's account will get a per-purchase cap and a daily cap, every purchase will start with an age check, and guardian consent will be collected where it is needed. No entry that fails that step opens a checkout, and going over a cap stops the purchase and explains why."
     }
   ],
   "schema": {
@@ -120,9 +120,9 @@
       {
         "@type": "WebPage",
         "@id": "https://site.example/pricing/",
-        "name": "Same Rain 收费说明：现在全部免费，付费方案尚未开放",
-        "description": "Same Rain 的心事匹配现在全部免费，不用注册、没有次数限制。付费方案尚未开售，页面上没有价格，也没有购买按钮。",
-        "inLanguage": "zh-Hans",
+        "name": "Same Rain pricing: everything is free today, no paid plan is on sale",
+        "description": "Matching a note on Same Rain is free today: no account, no limit on how many you write. The paid plan is not on sale, so this page shows no price and no buy button.",
+        "inLanguage": "en",
         "isPartOf": {
           "@id": "https://site.example/#website"
         }
@@ -133,42 +133,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "现在用 Same Rain 需要付费吗？",
+            "name": "Does Same Rain cost anything today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不需要。写下心事、得到回应与情绪意象图、看到带来源的相似条目，现在全部免费，不用注册，也没有次数限制。页面不显示价格，也没有可以点击的购买或升级按钮。"
+              "text": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no limit. The page shows no price and has no buy or upgrade button you can press."
             }
           },
           {
             "@type": "Question",
-            "name": "深度版什么时候可以买？",
+            "name": "When can I buy the deeper version?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "目前没有开售日期。它是将来可能提供的付费方案，现在只是页面上的结构说明，点了也不会进入结账，更不会扣款。开售时会在本页公布价格与额度，不会先扣费再通知。"
+              "text": "There is no sale date yet. It is a paid plan that may exist later and is only described on this page for now: nothing here opens a checkout and nothing can be charged."
             }
           },
           {
             "@type": "Question",
-            "name": "用免费的部分要注册或登录吗？",
+            "name": "Do I need to sign up to use the free part?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "不用。打开首页就能写，回应与图片在你的浏览器里生成，不会因为没登录而被拦住。想留下记录时，结果会自动存进本机的心事档案。"
+              "text": "No. Open the home page and write; the reply and the picture are made in your browser, and being signed out never blocks them."
             }
           },
           {
             "@type": "Question",
-            "name": "为什么不直接标价？",
+            "name": "Why not just show a price?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "在开售之前标出的价格，很容易让人以为今天就能付款。对 Same Rain 来说，标明「尚未开售」比摆一个买不到的价格更准确，也避免未成年人看到一个点不开的购买入口。"
+              "text": "A price shown before a plan is on sale reads as something you can pay today. Saying it is not on sale yet is more accurate, and it keeps a minor from meeting a buy button that does not open."
             }
           },
           {
             "@type": "Question",
-            "name": "将来未成年人购买会有什么限制？",
+            "name": "What limits will there be for a minor buying it later?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "深度版开售时，未成年账户会被设单次消费上限与单日累计消费上限，购买前要做年龄确认，需要监护人同意的场景要先取得同意。任何没通过这一步的入口都不会打开结账，超过上限会被拦住并说明原因。"
+              "text": "A minor's account will get a per-purchase cap and a daily cap, every purchase will start with an age check, and guardian consent will be collected where it is needed."
             }
           }
         ]
@@ -177,8 +177,8 @@
   },
   "hero": {
     "src": "/images/rain-night-window.png",
-    "alt": "夜里的窗玻璃上密集的水痕，背景是模糊的灯光",
-    "caption": "夜里写下的一句话，也可以只是留在窗上的一滴水。",
+    "alt": "Dense water trails on a night window, blurred lights behind the glass",
+    "caption": "One sentence written at night can be just a drop left on the window.",
     "credit": "lil artsy via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/shallow-focus-photography-of-water-droplets-1257894/"
   }

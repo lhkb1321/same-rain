@@ -1,16 +1,16 @@
 {
-  "title": "联系我们｜Same Rain 留言表单与处理须知",
-  "description": "写信的唯一入口是本站留言表单：说清你遇到的问题、期待的结果和回复方式，附上来源链接或截图，我们按内容跟进。",
-  "h1": "联系我们：留言表单是唯一入口",
-  "heroText": "Same Rain 由独立的站长自己运营，来信走本站的留言表单，站长会读每一封。这里没有公布的邮箱，也没有电话，表单是唯一入口。写之前先看一眼第一节：如果事情很急，表单不够快，请直接找热线或急救。写清发生了什么、你想要什么，比写一封长信有用得多。",
+  "title": "Contact Same Rain: the message form and what happens to your message",
+  "description": "The only way to write to Same Rain is the form on this site: say what went wrong, what you expected and how to reply, and attach a source link or a screenshot.",
+  "h1": "Contact us: the message form is the only way in",
+  "heroText": "Same Rain is run by one independent owner, and every message sent through this site's form is read. There is no published email address and no phone number; the form is the only way in. Read the first section before you write: if something is urgent, a form is too slow, so call a crisis line or emergency services. Saying what happened and what you want is worth more than a long letter.",
   "ctas": [
     {
-      "label": "在留言表单里写信",
+      "label": "Write in the message form",
       "href": "/contact/",
       "primary": true
     },
     {
-      "label": "先看支持与安全页",
+      "label": "Read support and safety first",
       "href": "/support/",
       "primary": false
     }
@@ -18,86 +18,86 @@
   "sections": [
     {
       "id": "how-to-write",
-      "title": "怎样写一封能处理的信",
-      "body": "表单只有几栏，写清三件事就够了：发生了什么、你想要什么、怎样回复你。不用写客套话，也不用介绍自己。",
+      "title": "How to write a message that can be handled",
+      "body": "The form has a few fields, and three things are enough: what happened, what you want, and how to reply. No pleasantries and no introduction needed.",
       "steps": [
         {
-          "title": "在第一栏写清来意",
-          "body": "从「反馈」「举报」「隐私请求」「侵权」「其他」里选一个，或直接用一句话开头：比如「首页的相似条目不对」。"
+          "title": "Choose what the message is about",
+          "body": "Pick one of \"Feedback\", \"Report\", \"Privacy request\", \"Rights\" or \"Other\", or open with one sentence instead: for example \"the similar notes on the home page are wrong\"."
         },
         {
-          "title": "在正文里说发生了什么",
-          "body": "写你看到什么、在哪里看到。涉及具体一句话时，把它原样贴回来，不要改写。"
+          "title": "Say what happened",
+          "body": "Write what you saw and where you saw it. If it concerns one sentence, paste that sentence back exactly as it was, not rewritten."
         },
         {
-          "title": "在最后一栏写你期待的结果",
-          "body": "比如希望一条记录被删除、一张图重新生成，或者只是想知道为什么会出现这个结果。"
+          "title": "Say what you want to happen",
+          "body": "For example, that an entry should be deleted, that a picture should be made again, or simply that you want to know why a result came out that way."
         },
         {
-          "title": "写下回复方式",
-          "body": "留一个你能看的邮箱，或者写明「不要回复」；同一件事只写一封，重复来信反而拖慢处理。"
+          "title": "Say how to reply",
+          "body": "Leave an email address you actually read, or write \"no reply needed\". Send one message per issue; writing twice only slows it down."
         }
       ]
     },
     {
       "id": "what-to-send",
-      "title": "按来信的类型准备材料",
-      "body": "每种来信需要的材料不同；对照下表带齐，处理就能一次问清楚，不用来回追问。下表的时间是从收到完整信息算起的计划，不是承诺。",
+      "title": "What to include, by kind of message",
+      "body": "Each kind of message needs different material. Bring what the table asks for and the question can be answered once instead of going back and forth. The times below are plans counted from a complete message, not promises.",
       "table": {
-        "caption": "Same Rain 留言表：哪类来信要带什么",
+        "caption": "Same Rain message form: what to include with each kind of message",
         "columns": [
-          "来信类型",
-          "请写清",
-          "额外附上",
-          "计划回复"
+          "Kind of message",
+          "Tell us",
+          "Also include",
+          "Planned reply"
         ],
         "rows": [
           {
             "cells": [
-              "工具结果不对",
-              "你写的那句话原文、看到的三行回应或意象图哪里不对、你期待的结果",
-              "截图或那句原话",
-              "两个工作日内"
+              "A tool result was wrong",
+              "The exact sentence you wrote, what was wrong with the reply or the picture, and what you expected",
+              "A screenshot, or that sentence as you wrote it",
+              "Within two working days"
             ],
             "status": "working",
             "recordKey": "contact-wrong-result"
           },
           {
             "cells": [
-              "相似条目有问题",
-              "那条摘录的原句、收录日期、来源链接、为什么它不合适",
-              "来源里的原文语境",
-              "两个工作日内"
+              "A similar note is a problem",
+              "The exact excerpt, the date it was collected, its source link, and why it does not belong",
+              "The surrounding text at the source",
+              "Within two working days"
             ],
             "status": "working",
             "recordKey": "contact-report-entry"
           },
           {
             "cells": [
-              "隐私与删除",
-              "你要求删除或更正的是什么、在哪一页看到的",
-              "浏览器名称与版本",
-              "两个工作日内"
+              "Privacy and deletion",
+              "What you want deleted or corrected, and on which page you saw it",
+              "Your browser name and version",
+              "Within two working days"
             ],
             "status": "working",
             "recordKey": "contact-privacy"
           },
           {
             "cells": [
-              "内容或版权",
-              "涉及的原句、你的身份与权利说明",
-              "原文链接",
-              "五个工作日内"
+              "Content or copyright",
+              "The excerpt involved, who you are and the rights you hold",
+              "A link to the original",
+              "Within five working days"
             ],
             "status": "working",
             "recordKey": "contact-rights"
           },
           {
             "cells": [
-              "功能建议",
-              "你想做什么、现在这站哪里做不到",
-              "一两句使用场景",
-              "不逐一回复"
+              "A feature suggestion",
+              "What you wanted to do, and what this site cannot do today",
+              "One or two sentences about when you needed it",
+              "Not answered one by one"
             ],
             "status": "working",
             "recordKey": "contact-feature"
@@ -108,62 +108,62 @@
     },
     {
       "id": "cannot-help",
-      "title": "这些事请别发来这里",
-      "body": "以下情况我们帮不上，写过来也只能转一次，请直接找对应的渠道。",
+      "title": "Please do not send these here",
+      "body": "We cannot help with the following, and a message would only be passed on once. Go to the right channel instead.",
       "items": [
         {
-          "title": "有危险或需要急救",
-          "body": "请立刻联系当地急救电话或[支持页列出的危机热线](/support/)，表单没有人实时值守。"
+          "title": "Danger or a medical emergency",
+          "body": "Call your local emergency number, or a crisis line from the [support page](/support/). Nobody watches this form in real time."
         },
         {
-          "title": "要诊断、药或治疗",
-          "body": "这站不是医疗机构，也不给诊断、处方和治疗建议；请找医院或执业医师。"
+          "title": "A diagnosis, medicine or treatment",
+          "body": "This site is not a medical service and gives no diagnosis, prescription or treatment advice. See a hospital or a licensed clinician."
         },
         {
-          "title": "想找人一直陪你聊",
-          "body": "这里没有咨询师坐班，只有工具和留言；想有人陪着说话，可以用热线，或在首页先[写一句心事](/)看看回应。"
+          "title": "Someone to keep talking with",
+          "body": "No counsellor sits here, only the tool and this form. If you want company, a helpline can give it, or [write a note](/) on the home page and read the reply it gives you."
         },
         {
-          "title": "要写信控告某个具体的人或机构",
-          "body": "这站没有调查与法律能力，请联系律师、平台或当地有关部门。"
+          "title": "A complaint against a person or an organisation",
+          "body": "This site has no investigative or legal capacity. Contact a lawyer, the platform involved or the relevant authority."
         }
       ]
     },
     {
       "id": "your-message-and-privacy",
-      "title": "留言之后会怎么处理",
-      "body": "留言里只有你主动写的内容，不会自动附上你写下过的心事。我们用表单里留的邮箱回复，查到结果后保留必要记录，其余按期删除；不想留邮箱，就在回复方式一栏写明。",
+      "title": "What happens to your message",
+      "body": "The message holds only what you write in it; no note you have written is attached to it. We reply to the address you leave, keep what is needed to answer, and delete the rest on schedule. If you would rather not leave an email address, say so in the reply field.",
       "items": [
         {
-          "title": "查到哪一步就回",
-          "body": "工具结果、条目与隐私问题会查到具体原因再回复；功能建议会被收下，但不一定逐条回。"
+          "title": "We reply once we have looked",
+          "body": "Wrong tool results, notes and privacy questions are looked into and answered specifically. Feature suggestions are read but not always answered one by one."
         },
         {
-          "title": "想删除来信",
-          "body": "再写一封并注明「删除来信」，附上上一封的大致时间和主题，我们按隐私政策处理。"
+          "title": "Deleting your message",
+          "body": "Send a second message marked \"delete my message\", with the approximate time and subject of the first, and we handle it under the privacy policy."
         },
         {
-          "title": "未成年访客",
-          "body": "未满十八岁写信，请让监护人知道这件事；隐私与投诉类来信照常受理。"
+          "title": "If you are under 18",
+          "body": "If you are under 18, please let a guardian know you are writing. Privacy and complaint messages are handled the same way."
         }
       ]
     },
     {
       "id": "delete-your-words",
-      "title": "想删掉自己写过的话",
-      "body": "你的句子只存在这台设备的浏览器里，留在本站的记录和心事档案用同一份删除就够了，不用来信申请；这件事在设备上做，比等一封回复快。",
+      "title": "Deleting a sentence you wrote",
+      "body": "Your sentence exists only in this device's browser, so the same deletion that removes the entry removes it everywhere on this site. You do not need to write to us for that; doing it on your device is faster than waiting for a reply.",
       "items": [
         {
-          "title": "只想清掉一句",
-          "body": "打开[心事档案](/journal/)，找到那条，点删除，句子连同当时的回应一起消失。"
+          "title": "Clearing one sentence",
+          "body": "Open the [journal](/journal/), find the entry, press delete, and the sentence goes with the reply and picture from that round."
         },
         {
-          "title": "想全部清掉",
-          "body": "在档案页点「全部清空」；之后也可以在浏览器设置里清掉本站的网站数据。"
+          "title": "Clearing everything",
+          "body": "Press \"Clear everything\" on the journal page. You can also clear this site's data in your browser settings afterwards."
         },
         {
-          "title": "来信里写了私事",
-          "body": "想把已经发出的那一封也删掉，就再写一封并注明「删除来信」，附上上一封的大致时间和主题。"
+          "title": "Something private in a message you sent",
+          "body": "To delete that message too, send another marked \"delete my message\", with the approximate time and subject of the first."
         }
       ]
     }
@@ -171,9 +171,9 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "name": "联系 Same Rain",
+    "name": "Contact Same Rain",
     "url": "https://site.example/contact/",
-    "inLanguage": "zh-Hans",
+    "inLanguage": "en",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Same Rain",
