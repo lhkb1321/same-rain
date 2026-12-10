@@ -19,8 +19,9 @@ type Phase = "idle" | "working" | "done";
 // where the tool says what it is doing, and reported to the page that owns it.
 export type ToolState = "idle" | "working" | "result" | "error";
 
-// The tool spec fixes these three labels: every result line starts with 情绪,
-// 你说 and 今天 in any language (tool-specs.json, heartnote-response).
+// The tool spec fixes these three line labels: every result line opens with
+// 情绪, 你说 and 今天 whatever the page language (tool-specs.json,
+// heartnote-response). The locale strings only supply the body of each line.
 const responseLabels = { feeling: "情绪", echo: "你说", today: "今天" } as const;
 
 const FALLBACK_PALETTE: Palette = {
@@ -191,7 +192,7 @@ export function HeartnoteTool({
           value={text}
           rows={4}
           placeholder={t.placeholder}
-          aria-describedby="heartnote-hint heartnote-lang"
+          aria-describedby="heartnote-hint"
           onChange={(event) => {
             setText(event.target.value);
             if (error) setError(null);
@@ -199,9 +200,6 @@ export function HeartnoteTool({
         />
         <p className="hint" id="heartnote-hint">
           {t.hint}
-        </p>
-        <p className="hint" id="heartnote-lang">
-          {t.languages}
         </p>
 
         <div className="tool-actions">
@@ -245,9 +243,6 @@ export function HeartnoteTool({
       >
         {phase === "done" && response ? (
           <dl className="response">
-            {/* The three line labels are the tool spec's own keys (情绪 / 你说 /
-                今天) in every language: the plan's tool-specs.json says each
-                result line starts with them, and visitors keep them like titles. */}
             <dt>{responseLabels.feeling}</dt>
             <dd className="response-line">{response.feeling}</dd>
             <dt>{responseLabels.echo}</dt>

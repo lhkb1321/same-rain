@@ -4,9 +4,8 @@
 // the window it becomes stands on the right — then the sections the copy
 // carries, in their own order, ending back at the writing box.
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { languagesFor } from "@/lib/ui-strings";
 import { HeartnoteTool } from "@/components/native/HeartnoteTool";
 import { PageViewTracker } from "@/components/native/PageViewTracker";
 import type { ToolState } from "@/components/native/HeartnoteTool";
@@ -129,21 +128,14 @@ function FaqBlock({ entries, title }: { entries: Faq[]; title: string }) {
 export function HomePage({ content, config }: NativePageProps) {
   // The tool reports its own status so the declared surface reports it too.
   const [responseState, setResponseState] = useState<ToolState>("idle");
-  // The page is English (the site's default); a visitor who wants the tool's
-  // own words in 中文, 日本語 or 한국어 arrives from the language links as
-  // /?note-lang=ja and the box, its example and its labels are in that language.
-  // Read after mount so the static HTML stays the English page.
-  const [noteLang, setNoteLang] = useState<string | null>(null);
-  useEffect(() => {
-    const picked = new URLSearchParams(window.location.search).get("note-lang");
-    if (picked) setNoteLang(picked);
-  }, []);
+  // The page and the tool are English (the site's default, and the owner's
+  // stated US-first positioning). A `?note-lang=` segment is ignored: no
+  // control offers it and a page never mixes languages.
   const language = config?.language ?? siteConfig.language;
-  const t = uiStringsFor(noteLang ?? language);
+  const t = uiStringsFor(language);
   const sections = content?.sections ?? [];
   const faq = content?.faq ?? [];
   const toolSection = sections.find((section) => section.id === "tool");
-  const otherLanguages = languagesFor(language);
   const rest = sections.filter((section) => section.id !== "tool" && section.id !== "faq");
 
   return (
@@ -191,19 +183,6 @@ export function HomePage({ content, config }: NativePageProps) {
                 {t.viewTool}
               </a>
             </p>
-            {otherLanguages.length > 0 ? (
-              <p className="closing-languages" data-languages>
-                {t.otherLanguagesLabel}{" "}
-                {otherLanguages.map((entry, index) => (
-                  <span key={entry.href}>
-                    {index > 0 ? " · " : null}
-                    <a href={entry.href} lang={entry.lang} hrefLang={entry.lang}>
-                      {entry.label}
-                    </a>
-                  </span>
-                ))}
-              </p>
-            ) : null}
           </section>
         </div>
       </main>
