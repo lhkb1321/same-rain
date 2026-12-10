@@ -9,6 +9,7 @@ import { CARD_HEIGHT, CARD_WIDTH, cardBlob, cardText, drawCard } from "@/lib/hea
 import { findNotes, respond } from "@/lib/heartnote";
 import type { Palette, Response } from "@/lib/heartnote";
 import { addEntry } from "@/lib/journal";
+import { trackEvent } from "@/lib/events";
 import type { ToolStrings } from "@/lib/ui-strings";
 
 type Found = ReturnType<typeof findNotes>[number];
@@ -112,6 +113,7 @@ export function HeartnoteTool({
       }
       setError(null);
       setPhase("working");
+      trackEvent("task_start", { path: window.location.pathname });
       if (timer.current) window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
         const value = result.value;
@@ -119,6 +121,7 @@ export function HeartnoteTool({
         setResponse(value);
         setMatches(found);
         setPhase("done");
+        trackEvent("task_complete", { path: window.location.pathname, lang: value.lang });
         addEntry({
           text: text.trim(),
           lang: value.lang,
@@ -314,7 +317,7 @@ export function HeartnoteTool({
           </figcaption>
         </figure>
         {phase === "done" && cardUrl ? (
-          <a className="btn btn-dl" href={cardUrl} download="same-rain-card.png" data-tool-download>
+          <a className="btn btn-dl" href={cardUrl} download="same-rain-card.png" data-tool-download onClick={() => trackEvent("export", { path: window.location.pathname })}>
             {t.downloadCard}
           </a>
         ) : null}

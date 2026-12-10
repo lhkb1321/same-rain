@@ -121,6 +121,7 @@ async function handleContact(request, env) {
   const email = String(body?.email || "").trim();
   const message = String(body?.message || "").trim();
   const topic = String(body?.topic || "how").trim().slice(0, 40) || "how";
+  const name = String(body?.name || "").trim().slice(0, 120);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return json({ ok: false, stored: false, error: "bad_email" }, 400);
   }
@@ -136,11 +137,12 @@ async function handleContact(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "";
   const id = crypto.randomUUID();
   await env.DB.prepare(
-    "INSERT INTO shipsite_contact_messages (id, topic, email, message, created_at, user_agent, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO shipsite_contact_messages (id, topic, name, email, message, created_at, user_agent, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
   )
     .bind(
       id,
       topic,
+      name,
       email,
       message,
       new Date().toISOString(),
@@ -151,6 +153,78 @@ async function handleContact(request, env) {
   return json({ ok: true, stored: true, id });
 }
 
+// The four names only the Worker's own code may write (owner-accounts.md,
+// "Events"): a payment the page reported is no payment.
+const WORKER_ONLY_EVENTS = new Set(["purchase", "refund", "checkout_started", "checkout_completed"]);
+const EVENT_NAME = /^[a-z][a-z0-9_]{1,39}$/;
+
+function hex(bytes) {
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function scalarProps(raw) {
+  const out = {};
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+  let count = 0;
+  for (const [key, value] of Object.entries(raw)) {
+    if (count >= 12) break;
+    if (!EVENT_NAME.test(String(key))) continue;
+    if (typeof value === "string") out[key] = value.slice(0, 120);
+    else if (typeof value === "number" && Number.isFinite(value)) out[key] = value;
+    else if (typeof value === "boolean") out[key] = value;
+    else continue;
+    count += 1;
+  }
+  return out;
+}
+
+async function handleEvents(request, env) {
+  if (!env.DB) return json({ ok: false, error: "storage_unavailable" }, 503);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  const name = String(body?.name || "").trim();
+  if (!EVENT_NAME.test(name)) return json({ ok: false, error: "bad_name" }, 400);
+  if (WORKER_ONLY_EVENTS.has(name)) return json({ ok: false, error: "worker_only_event" }, 400);
+  const path = String(body?.path || "/").slice(0, 300) || "/";
+  const props = scalarProps(body?.props);
+  const sid = /^[a-z0-9]{8,32}$/.test(String(body?.sid || "")) ? String(body.sid) : "";
+  const nowISO = new Date().toISOString();
+  const id = `evt_${hex(crypto.getRandomValues(new Uint8Array(8)))}`;
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, created_at, event, path, props, session_id, user_agent, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(
+        id,
+        nowISO,
+        name,
+        path,
+        JSON.stringify(props),
+        sid,
+        (request.headers.get("User-Agent") || "").slice(0, 200),
+        ip ? await sha256Hex(ip) : "",
+      )
+      .run();
+  } catch {
+    // The events table may be missing on a database never migrated: a page's
+    // measurement never breaks the page, and the row is simply not kept. The
+    // page gets a 200 like any other measurement it never shows.
+    return json({ ok: false, error: "store_failed", stored: false }, 202);
+  }
+  const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
+  try {
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE created_at < ?").bind(cutoff).run();
+  } catch {
+    // pruning is housekeeping
+  }
+  return json({ ok: true, id });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -159,6 +233,11 @@ export async function handleApi(request, env) {
   if (path === "/api/_site/contact" || path === "/api/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
     return handleContact(request, env);
+  }
+
+  if (path === "/api/_site/events") {
+    if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+    return handleEvents(request, env);
   }
 
   if (path === "/api/deepen") {

@@ -9,7 +9,7 @@
 // Both paint from the site config they are handed, and the route they name as
 // current comes from usePathname(), so a page never has to remember to pass it.
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -39,6 +39,21 @@ export function SiteHeader({ config, currentPath, language }: {
   const t = uiStringsFor(language ?? config.language ?? siteConfig.language);
   const brandName = config.brandName || siteConfig.brandName || "Same Rain";
   const hasCta = (config.nav ?? []).length > 0;
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Close the phone menu on a route change and on Escape, so it never stays
+  // open over the page it just moved to.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [here]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
   return (
     <>
@@ -54,7 +69,7 @@ export function SiteHeader({ config, currentPath, language }: {
             <span className="brand-name">{brandName}</span>
           </a>
 
-          <nav className="nav" aria-label={t.mainNav}>
+          <nav className="sr-nav" aria-label={t.mainNav}>
             {(config.nav ?? []).map((item) => (
               <a
                 className="nav-link"
@@ -68,48 +83,58 @@ export function SiteHeader({ config, currentPath, language }: {
           </nav>
 
           {hasCta ? (
-            <a className="btn btn-primary header-cta" href="/#tool">
+            <a className="btn btn-primary header-cta sr-header-end" href="/#tool">
               {t.viewTool}
             </a>
           ) : null}
 
-          <details className="menu">
-            <summary className="menu-toggle" aria-label={t.menu}>
-              <span className="menu-bars" aria-hidden="true">
-                <i />
-                <i />
-              </span>
-              <span className="menu-word">{t.menu}</span>
-            </summary>
-            <div className="menu-sheet">
-              <nav aria-label={t.mainNav}>
-                {(config.nav ?? []).map((item) => (
+          <button
+            type="button"
+            className="sr-menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="sr-phone-menu"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span className="menu-bars" aria-hidden="true">
+              <i />
+              <i />
+            </span>
+            <span className="menu-word">{t.menu}</span>
+          </button>
+        </div>
+
+        <div className="container">
+          <nav
+            id="sr-phone-menu"
+            className="sr-phone-panel"
+            aria-label={t.mainNav}
+            hidden={!menuOpen}
+          >
+            {(config.nav ?? []).map((item) => (
+              <a
+                className="menu-link"
+                key={item.href}
+                href={item.href}
+                aria-current={isCurrent(item.href, here) ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+            {(config.footerGroups ?? []).flatMap((group) =>
+              group.links
+                .filter((link) => !(config.nav ?? []).some((item) => item.href === link.href))
+                .map((link) => (
                   <a
-                    className="menu-link"
-                    key={item.href}
-                    href={item.href}
-                    aria-current={isCurrent(item.href, here) ? "page" : undefined}
+                    className="menu-link menu-link-quiet"
+                    key={`${group.title}-${link.href}`}
+                    href={link.href}
+                    aria-current={isCurrent(link.href, here) ? "page" : undefined}
                   >
-                    {item.label}
+                    {link.label}
                   </a>
-                ))}
-                {(config.footerGroups ?? []).flatMap((group) =>
-                  group.links
-                    .filter((link) => !(config.nav ?? []).some((item) => item.href === link.href))
-                    .map((link) => (
-                      <a
-                        className="menu-link menu-link-quiet"
-                        key={`${group.title}-${link.href}`}
-                        href={link.href}
-                        aria-current={isCurrent(link.href, here) ? "page" : undefined}
-                      >
-                        {link.label}
-                      </a>
-                    )),
-                )}
-              </nav>
-            </div>
-          </details>
+                )),
+            )}
+          </nav>
         </div>
       </header>
     </>

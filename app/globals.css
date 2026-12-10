@@ -1079,6 +1079,24 @@ table.data td {
   .sr-phone-panel a[aria-current="page"] {
     color: var(--amber-ink);
   }
+  /* The phone menu is one column inside the header, so every row it holds
+     stays within the screen instead of running past its right edge. */
+  .site-header .container {
+    min-width: 0;
+  }
+  .site-header .sr-phone-panel {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .site-header .sr-phone-panel a {
+    width: 100%;
+    max-width: 100%;
+    padding-right: var(--s-3);
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .hero {
     padding-block: var(--s-5) var(--s-6);
   }

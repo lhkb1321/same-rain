@@ -1,5 +1,5 @@
 {
-  "title": "Same Rain pricing: free today, no paid plan on sale",
+  "title": "Same Rain pricing｜心事匹配 怎么收费: free today, no paid plan on sale",
   "description": "Matching a note on Same Rain is free today: no account, no charge for the notes you write while it is free. The paid plan is not on sale, so this page shows no price and no buy button.",
   "h1": "Pricing: everything is free today, and no paid plan is on sale",
   "heroText": "Same Rain charges nothing today: writing a note, reading the reply, getting the feeling picture and seeing the sourced similar notes all cost nothing and need no account. This page shows no price and no buy button because the paid plan is not on sale yet. It answers three things: what works today, what may come later, and the rules for a minor buying anything.",
@@ -95,7 +95,7 @@
   "faq": [
     {
       "question": "Does Same Rain cost anything today?",
-      "answer": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no charge for the notes you write while it is free. The page shows no price and has no buy or upgrade button you can press."
+      "answer": "No payment is possible on this site today: there is no price, no buy button and no card field on this page. If a paid plan ever opens, its price and allowance will be published here before anything can be charged."
     },
     {
       "question": "When can I buy the deeper version?",
@@ -120,7 +120,7 @@
       {
         "@type": "WebPage",
         "@id": "https://site.example/pricing/",
-        "name": "Same Rain pricing: everything is free today, no paid plan is on sale",
+        "name": "Same Rain pricing｜心事匹配 怎么收费: everything is free today, no paid plan is on sale",
         "description": "Matching a note on Same Rain is free today: no account, no charge for the notes you write while it is free. The paid plan is not on sale, so this page shows no price and no buy button.",
         "inLanguage": "en",
         "isPartOf": {
@@ -136,7 +136,7 @@
             "name": "Does Same Rain cost anything today?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Writing a note, getting the reply and the feeling picture, and seeing the sourced similar notes are all free today, with no account and no charge while it is free. The page shows no price and has no buy or upgrade button you can press."
+              "text": "No payment is possible on this site today: there is no price, no buy button and no card field on this page. If a paid plan ever opens, its price and allowance will be published here before anything can be charged."
             }
           },
           {

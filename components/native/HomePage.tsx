@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { languagesFor } from "@/lib/ui-strings";
 import { HeartnoteTool } from "@/components/native/HeartnoteTool";
+import { PageViewTracker } from "@/components/native/PageViewTracker";
 import type { ToolState } from "@/components/native/HeartnoteTool";
 import { inline } from "@/components/native/RichText";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -171,6 +172,7 @@ export function HomePage({ content, config }: NativePageProps) {
               // picture is the window's column and the sourced notes are the
               // matches block inside it (see HeartnoteTool).
             >
+              <PageViewTracker />
               <HeartnoteTool t={t.tool} onStateChange={setResponseState} />
             </div>
           </div>

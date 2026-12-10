@@ -1,5 +1,5 @@
 {
-  "title": "Same Rain｜Write one line, meet a situation like yours",
+  "title": "Same Rain｜心事匹配 heart-note matching: write one line, meet a situation like yours",
   "description": "Write one line about how this hour feels and Same Rain answers in your browser: a reply that names the feeling, a picture drawn from your own words, and a few sourced notes from people in a similar place. Nothing you write is uploaded.",
   "brandName": "Same Rain",
   "domain": "same-rain.shipsite-preview.dev",
@@ -9,7 +9,7 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Same Rain｜Write one line, meet a situation like yours",
+      "title": "Same Rain｜心事匹配 heart-note matching: write one line, meet a situation like yours",
       "description": "Write one line and Same Rain answers in your browser with a reply, a picture drawn from your words and a few sourced notes from a similar place. No account, nothing uploaded, not medical care.",
       "index": true,
       "canonical": "/",
@@ -47,7 +47,7 @@
     {
       "path": "/pricing/",
       "contentKey": "pricing",
-      "title": "Same Rain pricing: free today, no paid plan on sale",
+      "title": "Same Rain pricing｜心事匹配 怎么收费: free today, no paid plan on sale",
       "description": "Reading, replying, drawing and matching are free today. No price is shown and no plan is for sale: nothing on this site asks you for money.",
       "index": true,
       "canonical": "/pricing/",
