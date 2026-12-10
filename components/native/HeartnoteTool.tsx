@@ -19,11 +19,6 @@ type Phase = "idle" | "working" | "done";
 // where the tool says what it is doing, and reported to the page that owns it.
 export type ToolState = "idle" | "working" | "result" | "error";
 
-// The tool spec fixes these three line labels: every result line opens with
-// 情绪, 你说 and 今天 whatever the page language (tool-specs.json,
-// heartnote-response). The locale strings only supply the body of each line.
-const responseLabels = { feeling: "情绪", echo: "你说", today: "今天" } as const;
-
 const FALLBACK_PALETTE: Palette = {
   sky: "#0D1A1C",
   deep: "#14282B",
@@ -243,11 +238,11 @@ export function HeartnoteTool({
       >
         {phase === "done" && response ? (
           <dl className="response">
-            <dt>{responseLabels.feeling}</dt>
+            <dt>{t.feelingLabel}</dt>
             <dd className="response-line">{response.feeling}</dd>
-            <dt>{responseLabels.echo}</dt>
+            <dt>{t.echoLabel}</dt>
             <dd className="response-line echo">{response.echo}</dd>
-            <dt>{responseLabels.today}</dt>
+            <dt>{t.todayLabel}</dt>
             <dd className="response-line">{response.today}</dd>
           </dl>
         ) : null}
