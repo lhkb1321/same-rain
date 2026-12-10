@@ -158,16 +158,19 @@ export type SiteConfig = {
   navIcons?: Record<string, { d: string; filled: boolean }>;
   /** @deprecated As navIcons. */
   sectionIcons?: Record<string, { d: string; filled: boolean }>;
-  design: {
+  /** Design record: source notes for the studio, never shipped to the page. */
+  design?: {
     background: string;
     surface: string;
     text: string;
     accent: string;
     font: string;
   };
-  visual: VisualSystem;
+  visual?: VisualSystem;
   composition?: CompositionTree;
   routeCompositions?: Record<string, CompositionTree>;
+  /** Product capability notes in the studio's language: source only. */
+  capabilities?: unknown;
   qualityContractVersion?: "site-factory-v2.1@2.1.0" | null;
   /** Acceptance-first tool declarations. There is no platform runner for
    * these: native-authored components implement each spec's jtbd as

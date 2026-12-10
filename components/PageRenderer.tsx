@@ -234,11 +234,31 @@ function completeJsonLd(
  * inputs and output; the work order and samples stay in lib/site-config.json.
  */
 function pageConfig(config: SiteConfig): SiteConfig {
-  return {
-    ...config,
-    toolSpecs: config.toolSpecs?.map((spec) => ({ ...spec, jtbd: spec.title, acceptance: [] })),
-    ...(config.runtimeRequirements ? { runtimeRequirements: { ...config.runtimeRequirements, toolPromises: [] } as SiteConfig["runtimeRequirements"] } : {}),
-  };
+  // The design record (visual, composition, route compositions) is source
+  // notes in the studio's language, not page content: it stays in
+  // lib/site-config.json, away from the payload every page ships.
+  const {
+    design: _design,
+    visual,
+    composition: _composition,
+    routeCompositions: _routeCompositions,
+    toolSpecs: _toolSpecs,
+    capabilities: _capabilities,
+    ...rest
+  } = config;
+  void _design;
+  void _composition;
+  void _routeCompositions;
+  void _toolSpecs;
+  void _capabilities;
+  // toolPromises is a planning record (the studio's language), never shown on
+  // a page: it is dropped from what the page ships, like the design record.
+  const page: Record<string, unknown> = { ...rest };
+  delete page.toolPromises;
+  // Re-attached, but non-enumerable: the type stays whole for the components
+  // that read it, while the RSC payload that serializes this object carries
+  // no design record.
+  return Object.defineProperty(page, "visual", { value: visual, enumerable: false }) as SiteConfig;
 }
 
 export function PageRenderer({ route, content, config, locale }: { route: Route; content: PageContent; config: SiteConfig; locale?: SiteLocale }) {

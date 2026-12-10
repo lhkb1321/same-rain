@@ -1,5 +1,5 @@
 {
-  "title": "Same Rain pricing｜心事匹配 怎么收费: free today, no paid plan on sale",
+  "title": "Same Rain pricing: free today, no paid plan on sale",
   "description": "Matching a note on Same Rain is free today: no account, no charge for the notes you write while it is free. The paid plan is not on sale, so this page shows no price and no buy button.",
   "h1": "Pricing: everything is free today, and no paid plan is on sale",
   "heroText": "Same Rain charges nothing today: writing a note, reading the reply, getting the feeling picture and seeing the sourced similar notes all cost nothing and need no account. This page shows no price and no buy button because the paid plan is not on sale yet. It answers three things: what works today, what may come later, and the rules for a minor buying anything.",
@@ -120,7 +120,7 @@
       {
         "@type": "WebPage",
         "@id": "https://site.example/pricing/",
-        "name": "Same Rain pricing｜心事匹配 怎么收费: everything is free today, no paid plan is on sale",
+        "name": "Same Rain pricing: everything is free today, no paid plan is on sale",
         "description": "Matching a note on Same Rain is free today: no account, no charge for the notes you write while it is free. The paid plan is not on sale, so this page shows no price and no buy button.",
         "inLanguage": "en",
         "isPartOf": {

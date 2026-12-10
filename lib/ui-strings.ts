@@ -227,7 +227,7 @@ const en: UiStrings = {
     label: "Your note",
     placeholder: "One sentence about right now. Anything at all.",
     hint: "1–200 characters. It stays in this browser.",
-    languages: "Write in English, 中文, 日本語 or 한국어 — the reply comes back in your own language.",
+    languages: "Write in English, Chinese, Japanese or Korean — the reply comes back in your own language.",
     example: "Show me an example",
     exampleText: "I worked late again and came home to an empty flat. Nobody was waiting up.",
     primaryIdle: "Write a line first",
@@ -518,9 +518,9 @@ export function uiStringsFor(language?: string | null): UiStrings {
 /** The four languages the site reads a note in, named in their own language. */
 const LANGUAGE_NAMES: Record<string, { lang: string; label: string }> = {
   en: { lang: "en", label: "English" },
-  zh: { lang: "zh", label: "中文" },
-  ja: { lang: "ja", label: "日本語" },
-  ko: { lang: "ko", label: "한국어" },
+  zh: { lang: "zh", label: "Chinese" },
+  ja: { lang: "ja", label: "Japanese" },
+  ko: { lang: "ko", label: "Korean" },
 };
 
 /**
