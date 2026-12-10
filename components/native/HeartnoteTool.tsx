@@ -245,7 +245,6 @@ export function HeartnoteTool({
         data-state={responseState}
         aria-live="polite"
         aria-hidden={responseState === "idle" ? true : undefined}
-        hidden={responseState === "idle" && !error}
       >
         {phase === "done" && response ? (
           <dl className="response">

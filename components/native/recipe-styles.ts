@@ -362,6 +362,7 @@ input[type="range"].field:focus-visible{outline:3px solid var(--accent);outline-
 
 /* result: the three lines and the matches */
 .result{display:grid;gap:var(--s2);margin-top:var(--s1)}
+.result[aria-hidden="true"]{display:none}
 .response{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}
 .response-line{display:block}
 .response-line dt{font-size:13px;color:var(--secondary);letter-spacing:.02em}
