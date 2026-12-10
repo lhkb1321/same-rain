@@ -275,6 +275,9 @@ td:first-child,th:first-child{padding-left:0}
 }
 .field{display:grid;gap:8px}
 .field-label{font-size:15px;color:var(--muted)}
+/* the field's hints stay beside the field they describe: in the tool card they
+   sit in one group, so no hint is left a full card-width out of line */
+.field-hints{display:grid;gap:2px;min-width:0}
 textarea.field,
 input.field{
   width:100%;min-height:120px;resize:vertical;
@@ -509,7 +512,54 @@ body:has(.stage[data-state="result"]) .page-head{padding-bottom:0}
   }
   .mobile-menu-panel .nav-link{min-height:48px;border-bottom:0;color:var(--text)}
   .mobile-menu-panel .nav-link[aria-current="page"]{color:var(--accent)}
+  /* the MENU word is only a label for the sheet it opens, not a link */
+  a.menu-word{display:none}
+  /* the sheet fits inside the phone: every link wraps inside the viewport and
+     the sheet scrolls on its own when the list is taller than the screen */
+  .menu-sheet{
+    position:absolute;top:calc(100% + 8px);right:0;
+    box-sizing:border-box;max-width:calc(100vw - 2 * 14px);min-width:0;
+    max-height:80vh;overflow-y:auto;overflow-x:hidden;
+    padding:10px 12px;
+    background:var(--surface-2);border:1px solid var(--edge-soft);border-radius:14px;
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  .menu-sheet nav{display:grid;gap:2px;max-width:100%;min-width:0}
+  .menu-sheet .menu-link{
+    box-sizing:border-box;display:block;max-width:100%;min-width:0;
+    white-space:normal;overflow-wrap:anywhere;
+    color:var(--text);text-decoration:none;font-size:16px;line-height:1.35;
+    padding:10px 4px;border-radius:10px;
+  }
+  .menu-sheet .menu-link:hover,.menu-sheet .menu-link:focus-visible{color:var(--accent)}
   .mobile-menu-panel .btn{margin-top:8px;width:100%}
+  /* ---------- the header menu (details.menu) ---------- */
+  /* The sheet is pinned to the header's own width, so no link can run past the
+     viewport whatever its label; long sheets scroll inside it. */
+  .menu{position:static}
+  .menu[open] .menu-toggle{background:var(--surface-2)}
+  .menu-sheet{
+    box-sizing:border-box;
+    position:absolute;left:var(--gutter);right:var(--gutter);top:100%;z-index:40;
+    width:auto;max-width:calc(100% - (2 * var(--gutter)));
+    margin-top:8px;padding:10px;
+    background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius-control);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+    max-height:80vh;overflow-y:auto;overscroll-behavior:contain;
+  }
+  .menu-sheet nav{display:grid;gap:2px;min-width:0;max-width:100%}
+  .menu-sheet .menu-link{
+    box-sizing:border-box;
+    display:flex;align-items:center;width:100%;max-width:100%;min-width:0;
+    min-height:44px;padding:2px 4px;
+    color:var(--text);text-decoration:none;font-size:16px;
+    white-space:normal;overflow-wrap:anywhere;
+    border-bottom:1px solid var(--edge-soft);
+  }
+  .menu-sheet .menu-link:last-child{border-bottom:0}
+  .menu-sheet .menu-link:hover{color:var(--text)}
+  .menu-sheet .menu-link[aria-current="page"]{color:var(--accent)}
+  .menu-sheet .menu-link-quiet{color:var(--muted);font-size:15px}
   .section{padding-block:clamp(40px,8vw,56px)}
   .toolcard{padding:18px}
   .tool-actions .btn-primary{flex:1 1 100%}

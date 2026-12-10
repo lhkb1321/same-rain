@@ -151,10 +151,54 @@ async function handleContact(request, env) {
   return json({ ok: true, stored: true, id });
 }
 
+// The site's own analytics: the pages post a page view once on the first
+// screen and the tool posts task_start / task_complete / export. Nothing is
+// dropped silently: a write that fails answers 5xx so the page knows.
+const TRACKED_EVENTS = new Set(["page_view", "task_start", "task_complete", "export"]);
+
+async function handleEvent(request, env) {
+  if (request.method !== "POST") return json({ ok: false, error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_json" }, 400);
+  }
+  const event = String(body?.event || body?.name || "").trim();
+  if (!TRACKED_EVENTS.has(event)) return json({ ok: false, error: "unknown_event" }, 400);
+  if (!env.DB) return json({ ok: false, stored: false, error: "storage_unavailable" }, 503);
+  const props = body?.props && typeof body.props === "object" ? JSON.stringify(body.props).slice(0, 2000) : "";
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  const id = crypto.randomUUID();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, created_at, event, path, props, session_id, user_agent, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(
+        id,
+        new Date().toISOString(),
+        event,
+        String(body?.path || "").slice(0, 300),
+        props,
+        String(body?.session_id || body?.sessionId || "").slice(0, 80),
+        (request.headers.get("User-Agent") || "").slice(0, 200),
+        ip ? await sha256Hex(ip) : "",
+      )
+      .run();
+  } catch (err) {
+    return json({ ok: false, stored: false, error: "write_failed", detail: String(err?.message || err).slice(0, 200) }, 500);
+  }
+  return json({ ok: true, stored: true, id });
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (!path.startsWith("/api")) return null;
+
+  if (path === "/api/_site/events" || path === "/api/events") {
+    return handleEvent(request, env);
+  }
 
   if (path === "/api/_site/contact" || path === "/api/contact") {
     if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);

@@ -9,6 +9,7 @@ import { CARD_HEIGHT, CARD_WIDTH, cardBlob, cardText, drawCard } from "@/lib/hea
 import { findNotes, respond } from "@/lib/heartnote";
 import type { Palette, Response } from "@/lib/heartnote";
 import { addEntry } from "@/lib/journal";
+import { trackEvent } from "@/lib/site-events";
 import type { ToolStrings } from "@/lib/ui-strings";
 
 type Found = ReturnType<typeof findNotes>[number];
@@ -112,6 +113,9 @@ export function HeartnoteTool({
       }
       setError(null);
       setPhase("working");
+      // The visitor started a note: the site's own log records it, with the
+      // length only (never the sentence) so a run can be measured.
+      void trackEvent("task_start", { chars: [...text].length });
       if (timer.current) window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
         const value = result.value;
@@ -119,6 +123,11 @@ export function HeartnoteTool({
         setResponse(value);
         setMatches(found);
         setPhase("done");
+        void trackEvent("task_complete", {
+          chars: [...text].length,
+          matches: found.length,
+          lang: value.lang,
+        });
         addEntry({
           text: text.trim(),
           lang: value.lang,
@@ -190,12 +199,14 @@ export function HeartnoteTool({
             if (error) setError(null);
           }}
         />
-        <p className="hint" id="heartnote-hint">
-          {t.hint}
-        </p>
-        <p className="hint" id="heartnote-lang">
-          {t.languages}
-        </p>
+        <div className="field-hints">
+          <p className="hint" id="heartnote-hint">
+            {t.hint}
+          </p>
+          <p className="hint" id="heartnote-lang">
+            {t.languages}
+          </p>
+        </div>
 
         <div className="tool-actions">
           <button
@@ -314,7 +325,15 @@ export function HeartnoteTool({
           </figcaption>
         </figure>
         {phase === "done" && cardUrl ? (
-          <a className="btn btn-dl" href={cardUrl} download="same-rain-card.png" data-tool-download>
+          <a
+            className="btn btn-dl"
+            href={cardUrl}
+            download="same-rain-card.png"
+            data-tool-download
+            onClick={() => {
+              void trackEvent("export", { format: "png", width: CARD_WIDTH, height: CARD_HEIGHT });
+            }}
+          >
             {t.downloadCard}
           </a>
         ) : null}

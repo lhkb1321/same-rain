@@ -55,16 +55,29 @@ export function SiteHeader({ config, currentPath, language }: {
           </a>
 
           <nav className="nav" aria-label={t.mainNav}>
-            {(config.nav ?? []).map((item) => (
-              <a
-                className="nav-link"
-                key={item.href}
-                href={item.href}
-                aria-current={isCurrent(item.href, here) ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
+            {(config.nav ?? []).flatMap((item, index) => {
+              const link = (
+                <a
+                  className="nav-link"
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isCurrent(item.href, here) ? "page" : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+              // Two links set as separate flex items touch each other with no
+              // word between: the gap sits between flex items, never after the
+              // last one, so a separator goes between the links, not around them.
+              return index === 0
+                ? [link]
+                : [
+                    <span className="nav-sep" aria-hidden="true" key={`sep-${item.href}`}>
+                      ·
+                    </span>,
+                    link,
+                  ];
+            })}
           </nav>
 
           {hasCta ? (
@@ -138,7 +151,7 @@ export function SiteFooter({ config, language }: ChromeProps) {
           {(config.footerGroups ?? []).map((group) => (
             <div className="footer-group" key={group.title}>
               <h2>{group.title}</h2>
-              <ul>
+              <ul className="footer-links">
                 {group.links.map((link) => (
                   <li key={link.href}>
                     <a href={link.href}>{link.label}</a>

@@ -10,6 +10,7 @@ import { languagesFor } from "@/lib/ui-strings";
 import { HeartnoteTool } from "@/components/native/HeartnoteTool";
 import type { ToolState } from "@/components/native/HeartnoteTool";
 import { inline } from "@/components/native/RichText";
+import { trackEntranceOnce } from "@/lib/site-events";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 
@@ -128,6 +129,10 @@ function FaqBlock({ entries, title }: { entries: Faq[]; title: string }) {
 export function HomePage({ content, config }: NativePageProps) {
   // The tool reports its own status so the declared surface reports it too.
   const [responseState, setResponseState] = useState<ToolState>("idle");
+  // The first-screen page view: reported once per visit, marked as the entrance.
+  useEffect(() => {
+    trackEntranceOnce();
+  }, []);
   // The page is English (the site's default); a visitor who wants the tool's
   // own words in 中文, 日本語 or 한국어 arrives from the language links as
   // /?note-lang=ja and the box, its example and its labels are in that language.
